@@ -1,4 +1,5 @@
 import { TypedText } from "@/components/chat/typed-text";
+import { ContactSection } from "@/components/sections/contact-section";
 import { MeSection } from "@/components/sections/me-section";
 import { ProjectList } from "@/components/sections/project-list";
 import { ProjectsSection } from "@/components/sections/projects-section";
@@ -14,8 +15,10 @@ function Section({ topic }: { topic: Topic }) {
       return <ProjectsSection />;
     case "skills":
       return <SkillsSection />;
+    case "contact":
+      return <ContactSection />;
     default:
-      // title-only placeholder: features 07–08 replace it with each section
+      // title-only placeholder until feature 08 adds the Education section
       return <h2 className="text-3xl font-bold text-foreground motion-safe:animate-card-in">{topic.label}</h2>;
   }
 }

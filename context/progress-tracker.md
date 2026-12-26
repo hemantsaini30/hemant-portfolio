@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Current feature:** 07 — Contact section (not started; wait for the owner's go-ahead)
+**Current feature:** 08 — Education section (not started; wait for the owner's go-ahead)
 
 | # | Feature | Status |
 |---|---|---|
@@ -10,7 +10,7 @@
 | 04 | Skills section | Done |
 | 05 | Projects section | Done |
 | 06 | Me section | Done |
-| 07 | Contact section | Not started |
+| 07 | Contact section | Done |
 | 08 | Education section | Not started |
 | 09 | Responsive and polish | Not started |
 | 10 | Gemini integration and deploy | Not started |
@@ -48,6 +48,7 @@
 | 2026-12-27 | Me card: keep the 1.95 intro line height (spec), though `me.png` measures about 1.6 |
 | 2026-12-27 | Popup has a Highlights list, written from each repo's README; features a README calls sample or unfinished are left out |
 | 2026-12-27 | Projects preset text is a short intro; the numbered list appears after it types |
+| 2026-12-27 | Contact card: no handle |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -63,7 +64,8 @@
 - The browser tab icon is still the Next.js default (replaced in 09).
 - On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
-- Education and Contact are title-only placeholders until 07–08.
+- Education is a title-only placeholder until 08.
+- The Contact card's grey social links on the grey card are about 4.4:1 contrast, just under the 4.5:1 rule (spec color kept; for 09).
 - Contract Risk Analyzer has no real screenshots; its images are drawings (replace them if screenshots become available).
 - Ghost AI's README says AI design and spec generation are still being verified end to end; the popup lists them as features.
 - On screens ~340px tall (landscape phones) the chat answer area is very small (for 09).
@@ -89,3 +91,5 @@
 - **2026-12-27** — Owner asked for images on the two plain cards and more project detail: added both, plus Highlights in each popup. Owner approved feature 05; committed.
 - **2026-12-27** — Built feature 06 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768, 767, 375, 360 and reduced motion, and with placeholder age and city. Intro line height is 1.95 per the spec; `me.png` measures about 1.6 (owner to choose). Not committed.
 - **2026-12-27** — Owner approved feature 06 and kept the 1.95 line height; committed.
+- **2026-12-27** — Built feature 07 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768, 375, 360 and reduced motion, and with a temporary handle, placeholder and empty values. On narrow phones the email breaks before the @. Not committed.
+- **2026-12-27** — Owner approved feature 07 and kept the handle empty; committed.
