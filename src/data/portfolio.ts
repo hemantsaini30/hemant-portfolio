@@ -2,13 +2,16 @@
 // Sources: resume and github.com/hemantsaini30. Do not add unverified facts.
 import type { Portfolio } from "@/types/portfolio";
 
+// shown under the Me card, and read by the AI
+const BIO = "I'm Hemant, studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. Most of what I've built lately has AI in it: a system design workspace, a job-hunting assistant, a contract risk checker and a language app with a voice teacher.\n\nI've solved 500+ DSA problems on LeetCode and GeeksforGeeks, with a peak LeetCode rating of 1710, and I hold an NPTEL certificate in Cloud Computing.\n\nOutside code, I've worked as a tour guide and trip coordinator at YourTripMate, volunteered with the Vrikshit Foundation, refurbished and resold used bicycles as a small business, and won first place in a Business Blasters competition with Rs. 8,000 in seed funding.\n\nAsk me about any of it, or open Projects to see the work.";
+
 export const portfolio: Portfolio = {
   profile: {
     name: "Hemant",
     title: "AI Engineer",
     shortIntro:
       "I'm an AI engineer. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
-    bio: "I'm an AI engineer studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
+    bio: BIO,
     tags: ["Full-Stack", "AI", "DTU", "DSA"],
     memoji: "/images/memoji-wavy.png",
     logo: "/images/logo.png",
@@ -171,7 +174,7 @@ export const portfolio: Portfolio = {
   answers: {
     me: {
       question: "Who are you? Tell me about yourself.",
-      text: "I'm Hemant, an AI engineer studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University.\n\nI build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
+      text: BIO,
     },
     projects: {
       question: "What projects have you built?",
