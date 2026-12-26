@@ -33,6 +33,7 @@
 
   --animate-bubble-in: bubble-in 200ms ease-out both;
   --animate-card-in: card-in 300ms ease-out both;
+  --animate-fade-in: fade-in 200ms ease-out both;
   --animate-dot: dot 1.2s ease-in-out infinite;
   --animate-dialog-in: dialog-in 200ms ease-out;
   --animate-drawer-in: drawer-in 300ms ease-out;
@@ -48,6 +49,12 @@
     from {
       opacity: 0;
       transform: translateY(16px);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
     }
   }
 

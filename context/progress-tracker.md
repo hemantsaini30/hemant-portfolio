@@ -1,13 +1,13 @@
 # Progress tracker
 
-**Current feature:** 04 — Skills section (not started; wait for the owner's go-ahead)
+**Current feature:** 05 — Projects section (not started; wait for the owner's go-ahead)
 
 | # | Feature | Status |
 |---|---|---|
 | 01 | Landing dashboard | Done |
 | 02 | Landing animations | Done |
 | 03 | Chat view | Done |
-| 04 | Skills section | Not started |
+| 04 | Skills section | Done |
 | 05 | Projects section | Not started |
 | 06 | Me section | Not started |
 | 07 | Contact section | Not started |
@@ -39,6 +39,8 @@
 | 2026-12-27 | Asking the current question again replays it; returning to `/chat` replays the dots and typing |
 | 2026-12-27 | Welcome popup opens only from the info button |
 | 2026-12-27 | Drawer categories: Me, Professional, Projects, Education, Contact |
+| 2026-12-27 | Answers with a section stay at the heading; only plain text answers auto-scroll |
+| 2026-12-27 | Skills: keep the 40px gap between categories (spec), though `skills.png` measures about 32px |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -55,7 +57,7 @@
 - The browser tab icon is still the Next.js default (replaced in 09).
 - On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
-- Chat sections are title-only placeholders until 04–08.
+- Chat sections other than Skills are title-only placeholders until 05–08.
 - On screens ~340px tall (landscape phones) the chat answer area is very small (for 09).
 - No mobile screenshots and no hover or animation references; those designs are proposals.
 - Screenshots were taken at two zoom levels (see `ui-context.md`).
@@ -73,3 +75,5 @@
 - **2026-12-27** — Swapped in the owner's new avatar (same file name). Owner approved feature 02; committed.
 - **2026-12-27** — Built feature 03 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768×1024, 375×667, 360×740, a short window and reduced motion. Not committed.
 - **2026-12-27** — Owner approved feature 03; committed.
+- **2026-12-27** — Built feature 04 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768×1024, 375×667, 360×740 and reduced motion. Category gap is 40px per the spec; `skills.png` measures about 32px. Not committed.
+- **2026-12-27** — Owner approved feature 04 and kept the 40px gap; committed.

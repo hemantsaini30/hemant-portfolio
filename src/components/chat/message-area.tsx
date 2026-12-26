@@ -14,7 +14,8 @@ type MessageAreaProps = {
 };
 
 export function MessageArea({ request, ready, exchangeKey }: MessageAreaProps) {
-  const { scrollRef, contentRef, onScroll } = useFollowScroll(exchangeKey);
+  // a section card is read from its heading down, so only plain text answers are followed
+  const { scrollRef, contentRef, onScroll } = useFollowScroll(exchangeKey, request.topic === undefined);
 
   return (
     <div className="relative min-h-0 flex-1">
