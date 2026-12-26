@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Current feature:** 05 — Projects section (not started; wait for the owner's go-ahead)
+**Current feature:** 06 — Me section (not started; wait for the owner's go-ahead)
 
 | # | Feature | Status |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 02 | Landing animations | Done |
 | 03 | Chat view | Done |
 | 04 | Skills section | Done |
-| 05 | Projects section | Not started |
+| 05 | Projects section | Done |
 | 06 | Me section | Not started |
 | 07 | Contact section | Not started |
 | 08 | Education section | Not started |
@@ -41,6 +41,10 @@
 | 2026-12-27 | Drawer categories: Me, Professional, Projects, Education, Contact |
 | 2026-12-27 | Answers with a section stay at the heading; only plain text answers auto-scroll |
 | 2026-12-27 | Skills: keep the 40px gap between categories (spec), though `skills.png` measures about 32px |
+| 2026-12-27 | Project images: screenshots from the GhostAi, job-pilot and duolingo_clone repos; card covers and the Muolingo three-phone image are composed from them. Left out: sign-in, share, profile, dashboard and Muolingo home |
+| 2026-12-27 | Instora images come from the live site's public pages (no faculty names or result figures); Contract Risk Analyzer has drawn art and a four-step diagram, since it has no screenshots |
+| 2026-12-27 | Popup has a Highlights list, written from each repo's README; features a README calls sample or unfinished are left out |
+| 2026-12-27 | Projects preset text is a short intro; the numbered list appears after it types |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -57,7 +61,9 @@
 - The browser tab icon is still the Next.js default (replaced in 09).
 - On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
-- Chat sections other than Skills are title-only placeholders until 05–08.
+- Chat sections other than Skills and Projects are title-only placeholders until 06–08.
+- Contract Risk Analyzer has no real screenshots; its images are drawings (replace them if screenshots become available).
+- Ghost AI's README says AI design and spec generation are still being verified end to end; the popup lists them as features.
 - On screens ~340px tall (landscape phones) the chat answer area is very small (for 09).
 - No mobile screenshots and no hover or animation references; those designs are proposals.
 - Screenshots were taken at two zoom levels (see `ui-context.md`).
@@ -77,3 +83,5 @@
 - **2026-12-27** — Owner approved feature 03; committed.
 - **2026-12-27** — Built feature 04 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768×1024, 375×667, 360×740 and reduced motion. Category gap is 40px per the spec; `skills.png` measures about 32px. Not committed.
 - **2026-12-27** — Owner approved feature 04 and kept the 40px gap; committed.
+- **2026-12-27** — Built feature 05 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev): arrows, mouse drag, popup open and close (button, Esc, backdrop), focus return, keyboard, reduced motion, 768 and 375 wide. Not committed.
+- **2026-12-27** — Owner asked for images on the two plain cards and more project detail: added both, plus Highlights in each popup. Owner approved feature 05; committed.

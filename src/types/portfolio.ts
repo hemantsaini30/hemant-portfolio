@@ -20,6 +20,8 @@ export type Profile = {
 
 export type SkillGroup = { category: string; icon: SkillIcon; items: string[] };
 
+export type ProjectImage = { src: string; width: number; height: number; alt: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -27,9 +29,10 @@ export type Project = {
   summary: string;
   description: string;
   year?: string;
+  highlights: string[];
   tech: string[];
   cover?: string;
-  images: string[];
+  images: ProjectImage[];
   links: Link[];
 };
 

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const MS_PER_CHARACTER = 15;
 
-/** Types `text` out; screen readers get all of it at once. */
-export function TypedText({ text }: { text: string }) {
+/** Types `text` out, then shows `children`; screen readers get all of the text at once. */
+export function TypedText({ text, children }: { text: string; children?: ReactNode }) {
   const [count, setCount] = useState(0);
   // survives the effect re-running when Next hides and shows the route
   const typed = useRef(0);
@@ -43,6 +43,7 @@ export function TypedText({ text }: { text: string }) {
           Show full answer
         </button>
       )}
+      {done && children}
     </div>
   );
 }

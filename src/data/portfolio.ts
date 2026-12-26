@@ -47,8 +47,20 @@ export const portfolio: Portfolio = {
       description:
         "A real-time collaborative system design workspace. An AI agent maps a plain-English description onto a shared canvas, your team refines it with live cursors, and the result can be turned into a Markdown technical spec.",
       year: "2026",
-      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "React Flow", "Liveblocks", "Clerk", "Prisma", "PostgreSQL", "Trigger.dev", "Gemini"],
-      images: [],
+      highlights: [
+        "Live cursors, presence avatars and autosave on a shared canvas",
+        "Six node shapes, eight colour themes, undo and redo",
+        "Starter templates for microservices, CI/CD and event-driven systems",
+        "AI work runs in Trigger.dev background tasks, not in request handlers",
+        "Invites by email, with project access checked on the server",
+      ],
+      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "React Flow", "Liveblocks", "Clerk", "Prisma", "PostgreSQL", "Trigger.dev", "Gemini", "Vercel Blob"],
+      cover: "/images/projects/ghost-ai-cover.jpg",
+      images: [
+        { src: "/images/projects/ghost-ai-canvas.png", width: 2160, height: 1350, alt: "Ghost AI canvas with an e-commerce checkout architecture and the AI panel" },
+        { src: "/images/projects/ghost-ai-events.png", width: 2160, height: 1350, alt: "Ghost AI canvas with an event-driven system diagram" },
+        { src: "/images/projects/ghost-ai-templates.png", width: 2160, height: 1350, alt: "Ghost AI starter templates for microservices, CI/CD and event-driven systems" },
+      ],
       links: [
         { label: "Website", url: "https://ghost-ai-blush.vercel.app" },
         { label: "GitHub", url: "https://github.com/hemantsaini30/GhostAi" },
@@ -62,8 +74,20 @@ export const portfolio: Portfolio = {
       description:
         "Fill in your profile once. JobPilot finds jobs, scores each one from 0 to 100 against your skills with a reason, and researches the company so you can prepare before you apply.",
       year: "2026",
-      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Browserbase", "Stagehand", "Adzuna API", "PostHog"],
-      images: [],
+      highlights: [
+        "Reads a PDF resume and fills in the profile for you to review",
+        "Generates a one-page resume PDF from the saved profile",
+        "Pulls jobs from the Adzuna API and shows matched and missing skills",
+        "Reads a company's website and prepares talking points and interview prep",
+        "Dashboard with stats, recent activity and charts",
+      ],
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Browserbase", "Stagehand", "Adzuna API", "PostHog", "Recharts"],
+      cover: "/images/projects/job-pilot-cover.jpg",
+      images: [
+        { src: "/images/projects/job-pilot-home.jpg", width: 1600, height: 1000, alt: "JobPilot home page" },
+        { src: "/images/projects/job-pilot-jobs.png", width: 1600, height: 1111, alt: "JobPilot job list with a match score for each role" },
+        { src: "/images/projects/job-pilot-details.png", width: 1600, height: 2186, alt: "JobPilot job details with AI match reasoning and company research" },
+      ],
       links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/job-pilot" }],
     },
     {
@@ -74,20 +98,40 @@ export const portfolio: Portfolio = {
       description:
         "Splits PDF, DOCX and TXT contracts into clauses, retrieves the matching policies with pgvector and flags conflicts by severity with suggested rewrites. Every quote is checked against its source. On synthetic data it reached 98% F1 on a 50-clause held-out set.",
       year: "2026",
+      highlights: [
+        "NDA and supplier contracts are checked only against their own policies",
+        "49 policy rules stored as vectors in PostgreSQL with pgvector",
+        "Severity comes from the company policy, not from the model",
+        "Reviewers accept, edit or reject each finding and export an HTML report",
+        "Evaluated on 210 labelled synthetic clauses; not yet measured on real contracts",
+      ],
       tech: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Gemini Embeddings", "Groq", "Zod", "Docker"],
-      images: [],
+      cover: "/images/projects/contract-risk-cover.jpg",
+      images: [
+        { src: "/images/projects/contract-risk-steps.jpg", width: 1376, height: 380, alt: "Diagram of the four steps: split into clauses, retrieve matching policies, flag conflicts, verify quotes" },
+      ],
       links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/contract-risk-analyzer" }],
     },
     {
       slug: "muolingo",
       name: "Muolingo",
       label: "Mobile App",
-      summary: "A Duolingo-inspired language learning app with a live AI voice teacher.",
+      summary: "A Duolingo-inspired mobile app for learning languages, with a live AI voice teacher.",
       description:
         "Pick a language, open a lesson, hold the button and talk to an AI teacher, with live captions. Six languages and 42 beginner lessons.",
       year: "2026",
+      highlights: [
+        "Real-time audio lessons powered by Gemini Live and Stream Vision Agents",
+        "Push to talk: the teacher listens only while you hold the button",
+        "Spanish, French, Japanese, Korean, German and Chinese at beginner level",
+        "Sign-in with email codes, Google, Facebook or Apple through Clerk",
+        "Secret keys stay on the server; the app gets short-lived tokens",
+      ],
       tech: ["Expo", "React Native", "TypeScript", "NativeWind", "Clerk", "Stream", "Gemini Live", "Python", "Zustand"],
-      images: [],
+      cover: "/images/projects/muolingo-cover.jpg",
+      images: [
+        { src: "/images/projects/muolingo-screens.jpg", width: 1376, height: 960, alt: "Muolingo on a phone: welcome screen, AI teacher call and lesson list" },
+      ],
       links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/duolingo_clone" }],
     },
     {
@@ -98,8 +142,19 @@ export const portfolio: Portfolio = {
       description:
         "Replaces paper registers and fee receipts with one role-based web app for admins, teachers, students and paid learners, with Razorpay payments, protected video lectures on Cloudflare R2 and real-time updates.",
       year: "2026",
-      tech: ["React", "Node.js", "Express", "MongoDB", "Socket.IO", "Razorpay", "Cloudflare R2", "Jest"],
-      images: [],
+      highlights: [
+        "Separate roles for admins, teachers, students and paid learners",
+        "Attendance, monthly fee generation and verified Razorpay payments",
+        "AI-generated multiple-choice tests with server-timed exams and leaderboards",
+        "Course videos kept private and served through short-lived signed links",
+        "23 integration tests covering sign-in, access control and purchases",
+      ],
+      tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Socket.IO", "Razorpay", "Cloudflare R2", "Cloudinary", "Groq", "Jest"],
+      cover: "/images/projects/instora-cover.jpg",
+      images: [
+        { src: "/images/projects/instora-home.jpg", width: 1425, height: 516, alt: "Instora public home page for a coaching institute" },
+        { src: "/images/projects/instora-enquiry.jpg", width: 1425, height: 560, alt: "Instora form for booking a free demo class" },
+      ],
       links: [
         { label: "Website", url: "https://instora-base.vercel.app" },
         { label: "GitHub", url: "https://github.com/hemantsaini30/Instora_base" },
@@ -120,7 +175,7 @@ export const portfolio: Portfolio = {
     },
     projects: {
       question: "What projects have you built?",
-      text: "My recent ones are Ghost AI, a collaborative system design workspace; JobPilot, an AI job assistant; Contract Risk Analyzer, a RAG system that checks contracts against company policy; Muolingo, a mobile language learning app with a live AI voice teacher; and Instora, a platform for coaching institutes.",
+      text: "Here are my recent projects. Open a card above for the details and links:",
     },
     skills: {
       question: "What are your skills?",

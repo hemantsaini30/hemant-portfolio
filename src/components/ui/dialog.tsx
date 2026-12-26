@@ -35,7 +35,10 @@ export function Dialog({ open, onClose, label, className, children }: DialogProp
     <dialog
       ref={ref}
       aria-label={label}
-      onClose={onClose}
+      // a late event from a close that was followed by a reopen is ignored
+      onClose={(event) => {
+        if (!event.currentTarget.open) onClose();
+      }}
       // a click on the backdrop targets the dialog itself
       onPointerDown={(event) => {
         pressedBackdrop.current = event.target === event.currentTarget;

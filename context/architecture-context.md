@@ -81,8 +81,8 @@ type Portfolio = {
   education: { degree, institute, years, score }[]; achievements: string[]; activities: string[];
   skills: { category: string; icon: SkillIcon; items: string[] }[];
   projects: { slug: string; name: string; label: string; summary: string;
-              description: string; year?: string; tech: string[];
-              cover?: string; images: string[]; links: { label: string; url: string }[] }[];
+              description: string; year?: string; highlights: string[]; tech: string[];
+              cover?: string; images: { src, width, height, alt }[]; links: { label: string; url: string }[] }[];
   contact: { email: string; handle?: string; socials: { label: string; url: string }[] };
   answers: Record<TopicId, { question: string; text: string }>;  // preset chat
   suggested: { category: string; topic?: TopicId; questions: string[] }[]; // drawer
