@@ -9,6 +9,7 @@
 | tailwindcss + @tailwindcss/turbopack | 4.3.3 |
 | eslint + eslint-config-next | ^10 / 16.5.3 |
 | lucide-react | 1.96.0 |
+| motion | ^15.0.3 |
 | Node (local) | 22.23.5, npm 10.9.9 |
 
 Scripts: `npm run dev`, `npm run build`, `npm run lint`.
@@ -16,7 +17,6 @@ Scripts: `npm run dev`, `npm run build`, `npm run lint`.
 ### Planned libraries (not installed; confirm before installing)
 | Package | Latest on 2026-12-26 | For | Feature |
 |---|---|---|---|
-| motion | 15.0.3 | entrance and UI animations | 02 |
 | @google/genai | 3.12.0 | Gemini | 10 |
 
 No carousel, modal, drawer, UI-kit or fluid-simulation libraries: use CSS scroll-snap, native `<dialog>`, and our own WebGL.
@@ -33,7 +33,7 @@ No carousel, modal, drawer, UI-kit or fluid-simulation libraries: use CSS scroll
 ```
 assets/                  reference screenshots + original memoji (git-ignored, never edit)
 context/                 project memory
-public/images/           memoji.png, logo.png, me photo, projects/
+public/images/           memoji-wavy.png, logo.png, me photo, projects/
 public/resume.pdf        owner's resume (copy of the one in assets/)
 src/app/                 layout.tsx, page.tsx, globals.css, chat/page.tsx, api/chat/route.ts (10)
 src/components/landing/  logo, greeting, watermark, ask box

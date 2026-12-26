@@ -4,7 +4,7 @@
 The first screen at `/`, static and pixel-close to the reference, plus the base tokens, fonts and content file everything else uses.
 
 ## Reference images
-`assets/dashboard.png` (1918×876, ÷1.125 = CSS px). Memoji: `public/images/memoji.png`. Logo: `public/images/logo.png` (black lotus with tilak).
+`assets/dashboard.png` (1918×876, ÷1.125 = CSS px). Memoji: `public/images/memoji-wavy.png`. Logo: `public/images/logo.png` (black lotus with tilak).
 
 ## Layout (CSS px at 1706×778, estimated)
 White page, one horizontally centered column, `min-h-dvh`, no scroll. On taller screens center the column vertically.

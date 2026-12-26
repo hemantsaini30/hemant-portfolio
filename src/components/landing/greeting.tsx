@@ -8,7 +8,7 @@ export function Greeting({ name, title }: GreetingProps) {
     <header className="flex flex-col items-center text-center">
       <p className="mt-[3px] text-2xl font-semibold">
         Hey, I&apos;m {name}{" "}
-        <span aria-hidden className="inline-block">
+        <span aria-hidden className="inline-block origin-[70%_70%] motion-safe:animate-wave">
           👋
         </span>
       </p>

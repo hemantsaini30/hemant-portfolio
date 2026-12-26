@@ -14,7 +14,7 @@ export function ResumeButton({ href, className }: ResumeButtonProps) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "flex h-[45px] items-center gap-2 rounded-full border border-border bg-white px-3 text-sm font-medium text-body transition hover:bg-surface active:scale-[0.97] sm:gap-3 sm:px-4",
+        "flex h-[45px] items-center gap-2 rounded-full border border-border bg-white px-3 text-sm font-medium text-body transition hover:bg-surface motion-safe:active:scale-[0.97] sm:gap-3 sm:px-4",
         className,
       )}
     >

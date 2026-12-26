@@ -1,11 +1,11 @@
 # Progress tracker
 
-**Current feature:** 02 — Landing animations (not started; wait for the owner's go-ahead)
+**Current feature:** 03 — Chat view (not started; wait for the owner's go-ahead)
 
 | # | Feature | Status |
 |---|---|---|
 | 01 | Landing dashboard | Done |
-| 02 | Landing animations | Not started |
+| 02 | Landing animations | Done |
 | 03 | Chat view | Not started |
 | 04 | Skills section | Not started |
 | 05 | Projects section | Not started |
@@ -27,6 +27,8 @@
 | 2026-12-26 | One question and answer on screen at a time |
 | 2026-12-26 | No "Build your AI portfolio" button; Resume takes its place |
 | 2026-12-26 | Logo is the owner's black lotus (`public/images/logo.png`) |
+| 2026-12-26 | Avatar is the wavy-haired one with tilak, without glasses |
+| 2026-12-26 | Smoke is dense and liquid like the live reference, replacing the faint pastel in the first spec |
 | 2026-12-26 | Name "Hemant"; title "Full-Stack Developer" (from the GitHub profile) |
 | 2026-12-26 | Projects: Ghost AI, JobPilot, Contract Risk Analyzer, Muolingo, Instora. EaseBuddy (on the resume) is not included |
 | 2026-12-26 | Instora links to `Instora_base` / instora-base.vercel.app, as on the GitHub profile |
@@ -37,21 +39,24 @@
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
 |---|---|---|---|
-| 1 | Start feature 02, including the `motion` library? | wait | 02 |
 | 3 | Resume PDF shows a phone number and an older portfolio link. Publish as is? | ask again before any push or deploy | 10 |
 | 4 | Should the welcome popup open on first visit? | only from the info button | 03 |
 | 5 | Drawer categories: only "Me" and "Professional" are visible | Me, Professional, Projects, Education, Contact | 03 |
 | 6 | Your photo; show age and city? | memoji; hidden | 06 |
-| 8 | OK to install motion (02) and @google/genai (10)? | ask at that feature | 02 |
+| 8 | OK to install @google/genai (10)? | ask at that feature | 10 |
 
 ## Known issues
+- Replacing an image in `public/` under the same name can show the old one for 4 hours (Next image cache): use a new name, or delete `.next/dev/cache/images`.
+- Entrance items are invisible until JavaScript hydrates (they stay visible when JavaScript is disabled).
+- The waving hand waves again on each return to `/` (the entrance itself does not replay).
+- `npm run dev` logs a `motion` warning when reduced motion is on; production does not.
 - The browser tab icon is still the Next.js default (replaced in 09).
 - On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
 - `/chat` is a temporary stub until 03.
 - No mobile screenshots and no hover or animation references; those designs are proposals.
 - Screenshots were taken at two zoom levels (see `ui-context.md`).
-- `public/images/memoji.png` and `logo.png` are processed copies; originals are in `assets/`. The logo's inner tilak is transparent, so it needs a light background.
+- `public/images/memoji-wavy.png` and `logo.png` are processed copies; originals are in `assets/` (the earlier glasses memoji is now only in git history). The logo's inner tilak is transparent, so it needs a light background.
 - Ghost AI's live site runs Clerk in development mode (visible on its sign-in page).
 
 ## Session log
@@ -60,3 +65,6 @@
 - **2026-12-26** — Built feature 01 (`lucide-react` installed). Lint and build passed; checked in headless Chrome at 1706×778, 1536×695, 768, 375 and 360 wide. Not committed.
 - **2026-12-26** — Replaced the Fun button and spec with Education (owner deleted the fun screenshots).
 - **2026-12-26** — Owner approved feature 01 (with the Education change); committed.
+- **2026-12-26** — Built feature 02 (`motion` installed). Lint and build passed; checked in headless Chrome (production and dev): smoke, idle stop, `/chat` round trips, reduced motion, tablet and phone touch, no JavaScript. Not committed.
+- **2026-12-26** — Owner feedback on 02: swapped the avatar (checkerboard cut out) and made the smoke denser and more liquid. Not committed.
+- **2026-12-27** — Swapped in the owner's new avatar (same file name). Owner approved feature 02; committed.

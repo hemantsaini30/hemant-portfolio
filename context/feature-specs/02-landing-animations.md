@@ -4,7 +4,7 @@
 Colorful fluid smoke that follows the cursor, entrance animations, hover effects.
 
 ## Reference images
-`assets/dashboard.png` shows only faint pastel smoke trails. **No reference image yet** for motion, timing, color intensity or hover states; all values below are estimated. A screen recording of the reference would help.
+`assets/dashboard.png` shows only faint pastel smoke trails. The smoke was tuned against screenshots of the live reference site; entrance and hover values are still estimated.
 
 ## Layout
 Full-viewport `<canvas>`, fixed, behind the content and above the watermark, `pointer-events: none`, `aria-hidden`. Landing only.
@@ -12,10 +12,10 @@ Full-viewport `<canvas>`, fixed, behind the content and above the watermark, `po
 ## Behavior and states
 - Own WebGL fluid simulation (stable fluids: splat, advection, curl/vorticity, pressure solve, display), written from scratch. No fluid library.
 - Pointer position is read from `window`, so smoke follows even over buttons. Touch drag also splats.
-- Each stroke gets a random soft hue on white; very low alpha (faint pastel); trails fade in about 1–2s.
-- Starting settings to tune with the owner: dye resolution 512, simulation 128, velocity dissipation 2.0, density dissipation 2.5, curl 3, splat radius 0.25%, pressure iterations 20.
+- Dense, liquid look on white, matched to the live reference site (owner, 2026-12-26): bright hues up to 0.75 alpha, lit like a surface for glossy edges. The hue changes per stroke and along it; trails fade in about 3–4s.
+- Settings live in `effects/fluid/config.ts`: dye resolution 1024, simulation 128, velocity dissipation 2.0, density dissipation 1.0, curl 3, splat radius 0.22%, pressure iterations 20.
 - No WebGL or missing float textures → render nothing; page works as before.
-- Loop pauses when the tab is hidden and when idle for 3s; effect cleanup frees GL resources (the route is hidden, not unmounted — see `architecture-context.md`).
+- Loop pauses when the tab is hidden and when idle for 6s; effect cleanup frees GL resources (the route is hidden, not unmounted — see `architecture-context.md`).
 - Reduced motion or `(pointer: coarse)` with width < 640 → do not start.
 - Cap device pixel ratio at 2.
 

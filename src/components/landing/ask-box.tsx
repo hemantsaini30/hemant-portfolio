@@ -40,7 +40,7 @@ export function AskBox() {
       <button
         type="submit"
         aria-label="Send question"
-        className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent/70 text-white transition hover:bg-accent active:scale-[0.97]"
+        className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent/70 text-white transition hover:bg-accent motion-safe:active:scale-[0.97]"
       >
         <ArrowRight aria-hidden className="size-5" />
       </button>

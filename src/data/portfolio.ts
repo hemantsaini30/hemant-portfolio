@@ -10,7 +10,7 @@ export const portfolio: Portfolio = {
       "I'm a full-stack developer. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
     bio: "I'm a full-stack developer studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
     tags: ["Full-Stack", "AI", "DTU", "DSA"],
-    memoji: "/images/memoji.png",
+    memoji: "/images/memoji-wavy.png",
     logo: "/images/logo.png",
     resumeUrl: "/resume.pdf",
   },

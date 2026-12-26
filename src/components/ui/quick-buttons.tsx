@@ -11,7 +11,7 @@ export function QuickButtons() {
           <li key={id} className="w-[calc((100%-1.5rem)/3)] sm:w-auto sm:flex-1">
             <Link
               href={`/chat?topic=${id}`}
-              className="flex h-[82px] w-full flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-white/30 text-sm font-medium text-button-label backdrop-blur-lg transition hover:bg-surface active:scale-[0.97]"
+              className="flex h-[82px] w-full flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-white/30 text-sm font-medium text-button-label backdrop-blur-lg transition hover:bg-surface motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97]"
             >
               <Icon aria-hidden className={cn("size-[18px]", colorClass)} />
               {label}
