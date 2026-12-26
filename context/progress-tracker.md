@@ -1,12 +1,12 @@
 # Progress tracker
 
-**Current feature:** 03 — Chat view (not started; wait for the owner's go-ahead)
+**Current feature:** 04 — Skills section (not started; wait for the owner's go-ahead)
 
 | # | Feature | Status |
 |---|---|---|
 | 01 | Landing dashboard | Done |
 | 02 | Landing animations | Done |
-| 03 | Chat view | Not started |
+| 03 | Chat view | Done |
 | 04 | Skills section | Not started |
 | 05 | Projects section | Not started |
 | 06 | Me section | Not started |
@@ -29,19 +29,21 @@
 | 2026-12-26 | Logo is the owner's black lotus (`public/images/logo.png`) |
 | 2026-12-26 | Avatar is the wavy-haired one with tilak, without glasses |
 | 2026-12-26 | Smoke is dense and liquid like the live reference, replacing the faint pastel in the first spec |
-| 2026-12-26 | Name "Hemant"; title "Full-Stack Developer" (from the GitHub profile) |
+| 2026-12-26 | Name "Hemant"; title "AI Engineer" (owner's choice, 2026-12-27; replaces "Full-Stack Developer") |
 | 2026-12-26 | Projects: Ghost AI, JobPilot, Contract Risk Analyzer, Muolingo, Instora. EaseBuddy (on the resume) is not included |
 | 2026-12-26 | Instora links to `Instora_base` / instora-base.vercel.app, as on the GitHub profile |
 | 2026-12-26 | Public contacts: email, GitHub, LinkedIn. No phone number on the site |
 | 2026-12-26 | Ask the owner one question at a time |
 | 2026-12-26 | "Fun" removed; "Education" takes its place: horizontal cards (college, 12th, 10th) with popup and text, like Projects |
+| 2026-12-27 | Drawer: every category has a `topic`; the bubble shows the clicked question (`?topic=…&q=…`), the answer is the topic's preset |
+| 2026-12-27 | Asking the current question again replays it; returning to `/chat` replays the dots and typing |
+| 2026-12-27 | Welcome popup opens only from the info button |
+| 2026-12-27 | Drawer categories: Me, Professional, Projects, Education, Contact |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
 |---|---|---|---|
 | 3 | Resume PDF shows a phone number and an older portfolio link. Publish as is? | ask again before any push or deploy | 10 |
-| 4 | Should the welcome popup open on first visit? | only from the info button | 03 |
-| 5 | Drawer categories: only "Me" and "Professional" are visible | Me, Professional, Projects, Education, Contact | 03 |
 | 6 | Your photo; show age and city? | memoji; hidden | 06 |
 | 8 | OK to install @google/genai (10)? | ask at that feature | 10 |
 
@@ -53,7 +55,8 @@
 - The browser tab icon is still the Next.js default (replaced in 09).
 - On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
-- `/chat` is a temporary stub until 03.
+- Chat sections are title-only placeholders until 04–08.
+- On screens ~340px tall (landscape phones) the chat answer area is very small (for 09).
 - No mobile screenshots and no hover or animation references; those designs are proposals.
 - Screenshots were taken at two zoom levels (see `ui-context.md`).
 - `public/images/memoji-wavy.png` and `logo.png` are processed copies; originals are in `assets/` (the earlier glasses memoji is now only in git history). The logo's inner tilak is transparent, so it needs a light background.
@@ -68,3 +71,5 @@
 - **2026-12-26** — Built feature 02 (`motion` installed). Lint and build passed; checked in headless Chrome (production and dev): smoke, idle stop, `/chat` round trips, reduced motion, tablet and phone touch, no JavaScript. Not committed.
 - **2026-12-26** — Owner feedback on 02: swapped the avatar (checkerboard cut out) and made the smoke denser and more liquid. Not committed.
 - **2026-12-27** — Swapped in the owner's new avatar (same file name). Owner approved feature 02; committed.
+- **2026-12-27** — Built feature 03 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768×1024, 375×667, 360×740, a short window and reduced motion. Not committed.
+- **2026-12-27** — Owner approved feature 03; committed.

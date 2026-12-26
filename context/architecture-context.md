@@ -61,8 +61,9 @@ RootLayout
 │   ├─ FluidCanvas (02)      ├─ ResumeButton     ├─ Logo
 │   ├─ Greeting + title      ├─ Memoji           ├─ AskBox (client)
 │   ├─ QuickButtons variant="tile"               └─ Watermark
-└─ /chat  ChatPage (server) → <Suspense> → ChatView (client)
-    ├─ ChatHeader: ResumeButton, avatar link, InfoButton → WelcomeDialog
+└─ /chat  ChatPage (server)
+    ├─ ChatHeader (client): ResumeButton, avatar link, info button → WelcomeDialog
+    └─ <Suspense> → ChatView (client)
     ├─ MessageArea: QuestionBubble, TypingDots, Answer
     │     Answer → MeSection | ProjectsSection (→ ProjectDialog) |
     │              SkillsSection | EducationSection (→ EducationDialog) | ContactSection, then TypedText
@@ -71,7 +72,7 @@ RootLayout
 ```
 
 ## Content
-`src/data/portfolio.ts` is the only place for personal content. UI and AI both read it. Filled from the resume and GitHub; `src/types/portfolio.ts` is the exact shape. `answers` and `suggested` below are added in feature 03.
+`src/data/portfolio.ts` is the only place for personal content. UI and AI both read it. Filled from the resume and GitHub; `src/types/portfolio.ts` is the exact shape.
 ```ts
 type Portfolio = {
   profile: { name: string; title: string; shortIntro: string; bio: string;
@@ -85,12 +86,13 @@ type Portfolio = {
   contact: { email: string; handle?: string; socials: { label: string; url: string }[] };
   answers: Record<TopicId, { question: string; text: string }>;  // preset chat
   suggested: { category: string; topic?: TopicId; questions: string[] }[]; // drawer
+  chat: { greeting: string; comingSoon: string; welcome: WelcomeCopy }; // chat UI copy
 };
 ```
 Optional fields that are empty are hidden, never filled with made-up text.
 
 ## Data flow
-1. A button or input only navigates: `router.push('/chat?…')`. The URL is the single source of the current question.
+1. A button or input only navigates: `router.push('/chat?…')`. The URL is the single source of the current question (asking the current one again just replays it). A drawer question adds `q` next to `topic` for the bubble.
 2. `ChatView` reads the URL. `topic` → answer from `portfolio.answers` + the matching section. `q` → until feature 10, a fixed "free questions are coming soon" reply; after it, `POST /api/chat`.
 3. One question and answer on screen at a time, as in the reference. Nothing is stored.
 

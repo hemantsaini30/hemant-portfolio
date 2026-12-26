@@ -1,0 +1,32 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+
+/** Keeps a growing answer in view while the visitor stays at the bottom. */
+export function useFollowScroll(resetKey: string) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const atBottom = useRef(true);
+
+  useEffect(() => {
+    const box = scrollRef.current;
+    const content = contentRef.current;
+    // without the typing effect the answer arrives whole: leave it at its start
+    if (!box || !content || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new ResizeObserver(() => {
+      if (atBottom.current) box.scrollTop = box.scrollHeight;
+    });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    atBottom.current = true;
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [resetKey]);
+
+  function onScroll() {
+    const box = scrollRef.current;
+    if (box) atBottom.current = box.scrollHeight - box.scrollTop - box.clientHeight < 8;
+  }
+
+  return { scrollRef, contentRef, onScroll };
+}

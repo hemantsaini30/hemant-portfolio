@@ -33,6 +33,19 @@ export type Project = {
   links: Link[];
 };
 
+export type PresetAnswer = { question: string; text: string };
+
+/** A drawer category. With a `topic`, its questions get that topic's preset answer. */
+export type SuggestedGroup = { category: string; topic?: TopicId; questions: string[] };
+
+export type WelcomeCopy = {
+  title: string;
+  sections: { heading: string; lines: { text: string; strong?: string }[] }[];
+  startLabel: string;
+  footer: string;
+  contactLabel: string;
+};
+
 export type Portfolio = {
   profile: Profile;
   education: { degree: string; institute: string; years: string; score: string }[];
@@ -41,4 +54,7 @@ export type Portfolio = {
   skills: SkillGroup[];
   projects: Project[];
   contact: { email: string; handle?: string; socials: Link[] };
+  answers: Record<TopicId, PresetAnswer>;
+  suggested: SuggestedGroup[];
+  chat: { greeting: string; comingSoon: string; welcome: WelcomeCopy };
 };

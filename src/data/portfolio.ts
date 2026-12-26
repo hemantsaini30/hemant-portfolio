@@ -5,10 +5,10 @@ import type { Portfolio } from "@/types/portfolio";
 export const portfolio: Portfolio = {
   profile: {
     name: "Hemant",
-    title: "Full-Stack Developer",
+    title: "AI Engineer",
     shortIntro:
-      "I'm a full-stack developer. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
-    bio: "I'm a full-stack developer studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
+      "I'm an AI engineer. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
+    bio: "I'm an AI engineer studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. I build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
     tags: ["Full-Stack", "AI", "DTU", "DSA"],
     memoji: "/images/memoji-wavy.png",
     logo: "/images/logo.png",
@@ -112,5 +112,61 @@ export const portfolio: Portfolio = {
       { label: "GitHub", url: "https://github.com/hemantsaini30" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/hemant-saini-3182692a8/" },
     ],
+  },
+  answers: {
+    me: {
+      question: "Who are you? Tell me about yourself.",
+      text: "I'm Hemant, an AI engineer studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University.\n\nI build web apps with React, Next.js and Node.js, and lately most of them have AI built in.",
+    },
+    projects: {
+      question: "What projects have you built?",
+      text: "My recent ones are Ghost AI, a collaborative system design workspace; JobPilot, an AI job assistant; Contract Risk Analyzer, a RAG system that checks contracts against company policy; Muolingo, a mobile language learning app with a live AI voice teacher; and Instora, a platform for coaching institutes.",
+    },
+    skills: {
+      question: "What are your skills?",
+      text: "I mostly work in JavaScript and TypeScript, with React and Next.js on the front end and Node.js with Express on the back end. For data I use MongoDB, PostgreSQL and Prisma, and for AI features RAG with the Gemini and Groq APIs.\n\nI also know Java, Python and C, and have solved 500+ DSA problems.",
+    },
+    education: {
+      question: "Where did you study?",
+      text: "I'm doing a B.Tech in Mathematics & Computing at Delhi Technological University (2023–27), with a 7.90 CGPA.\n\nBefore that I scored 92.4% in CBSE Class XII (2022) and 86.6% in CBSE Class X (2020).",
+    },
+    contact: {
+      question: "How can I reach you?",
+      text: "The quickest way is email: hemantsaini9818@gmail.com. You can also find me on GitHub (hemantsaini30) and LinkedIn.",
+    },
+  },
+  // every question here must be answered by its category's preset text above
+  suggested: [
+    { category: "Me", topic: "me", questions: ["Who are you?", "What are you studying?", "What kind of things do you build?"] },
+    { category: "Professional", topic: "skills", questions: ["What are your skills?", "What is your tech stack?", "What have you used for AI features?"] },
+    { category: "Projects", topic: "projects", questions: ["What projects have you built?", "Have you built a mobile app?"] },
+    { category: "Education", topic: "education", questions: ["Where did you study?", "What are your grades?"] },
+    { category: "Contact", topic: "contact", questions: ["How can I reach you?", "Where can I find you online?"] },
+  ],
+  chat: {
+    greeting: "Hi! Ask me something, or tap a button below to see my projects, skills, education or contact details.",
+    comingSoon: "Free-form questions are coming soon. For now, tap one of the buttons below or pick a suggested question.",
+    welcome: {
+      title: "Welcome to my AI Portfolio",
+      sections: [
+        {
+          heading: "What is this?",
+          lines: [
+            { text: "A portfolio you can chat with, so you", strong: "ask for what you want to see." },
+            { text: "Recruiter, collaborator or just curious: tap a button or pick a suggested question to start." },
+          ],
+        },
+        {
+          heading: "Why a chat?",
+          lines: [
+            { text: "Every visitor is looking for something different." },
+            { text: "A chat takes you there", strong: "without digging through the parts you don't need." },
+          ],
+        },
+      ],
+      startLabel: "Start Chatting",
+      footer: "Got feedback or an opportunity?",
+      contactLabel: "Contact me.",
+    },
   },
 };
