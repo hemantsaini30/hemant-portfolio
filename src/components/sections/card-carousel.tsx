@@ -1,22 +1,28 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { ProjectCard } from "@/components/sections/project-card";
 import { useCarousel } from "@/components/sections/use-carousel";
-import type { Project } from "@/types/portfolio";
 
 const CARD_STAGGER_MS = 80;
-/** Cards on screen before any scrolling on a wide screen. */
-const VISIBLE_CARDS = 3;
 
-type ProjectCarouselProps = { projects: Project[]; onOpen: (project: Project) => void };
+type CardCarouselProps<Item> = {
+  items: Item[];
+  getKey: (item: Item) => string;
+  renderCard: (item: Item, index: number) => ReactNode;
+  /** Names the row. */
+  label: string;
+  /** What one card is, for the arrow buttons: "Next project". */
+  noun: string;
+};
 
-export function ProjectCarousel({ projects, onOpen }: ProjectCarouselProps) {
+/** A row of cards that scrolls sideways, with arrows when they do not all fit. */
+export function CardCarousel<Item>({ items, getKey, renderCard, label, noun }: CardCarouselProps<Item>) {
   const { trackRef, trackProps, step, atStart, atEnd, fits } = useCarousel();
   const arrows = [
-    { label: "Previous project", Icon: ArrowLeft, direction: -1, disabled: atStart },
-    { label: "Next project", Icon: ArrowRight, direction: 1, disabled: atEnd },
+    { label: `Previous ${noun}`, Icon: ArrowLeft, direction: -1, disabled: atStart },
+    { label: `Next ${noun}`, Icon: ArrowRight, direction: 1, disabled: atEnd },
   ] as const;
 
   return (
@@ -25,16 +31,16 @@ export function ProjectCarousel({ projects, onOpen }: ProjectCarouselProps) {
       <ul
         ref={trackRef}
         {...trackProps}
-        aria-label="Projects"
+        aria-label={label}
         className="relative -my-1 -ml-1 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overflow-y-hidden p-1 select-none [scrollbar-width:none]"
       >
-        {projects.map((project, index) => (
+        {items.map((item, index) => (
           <li
-            key={project.slug}
+            key={getKey(item)}
             className="shrink-0 snap-start motion-safe:animate-card-in"
             style={{ animationDelay: `${index * CARD_STAGGER_MS}ms` }}
           >
-            <ProjectCard project={project} onOpen={() => onOpen(project)} eager={index < VISIBLE_CARDS} />
+            {renderCard(item, index)}
           </li>
         ))}
       </ul>

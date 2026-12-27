@@ -20,6 +20,8 @@ export type Profile = {
 
 export type SkillGroup = { category: string; icon: SkillIcon; items: string[] };
 
+export type Education = { degree: string; institute: string; years: string; score: string };
+
 export type ProjectImage = { src: string; width: number; height: number; alt: string };
 
 export type Project = {
@@ -51,7 +53,7 @@ export type WelcomeCopy = {
 
 export type Portfolio = {
   profile: Profile;
-  education: { degree: string; institute: string; years: string; score: string }[];
+  education: Education[];
   achievements: string[];
   activities: string[];
   skills: SkillGroup[];

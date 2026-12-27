@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 
+import { CardCarousel } from "@/components/sections/card-carousel";
 import { ProjectCard } from "@/components/sections/project-card";
-import { ProjectCarousel } from "@/components/sections/project-carousel";
 import { ProjectDialog } from "@/components/sections/project-dialog";
 import { portfolio } from "@/data/portfolio";
 import type { Project } from "@/types/portfolio";
 
 const PLACEHOLDER = { label: "[PROJECT TYPE]", name: "[PROJECT NAME]" };
+/** Cards on screen before any scrolling on a wide screen. */
+const VISIBLE_CARDS = 3;
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -19,7 +21,15 @@ export function ProjectsSection() {
       <h2 className="text-3xl font-bold text-foreground motion-safe:animate-card-in">My Projects</h2>
 
       {portfolio.projects.length > 0 ? (
-        <ProjectCarousel projects={portfolio.projects} onOpen={setSelected} />
+        <CardCarousel
+          items={portfolio.projects}
+          getKey={(project) => project.slug}
+          renderCard={(project, index) => (
+            <ProjectCard project={project} onOpen={() => setSelected(project)} eager={index < VISIBLE_CARDS} />
+          )}
+          label="Projects"
+          noun="project"
+        />
       ) : (
         <ProjectCard project={PLACEHOLDER} />
       )}

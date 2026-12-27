@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Current feature:** 08 — Education section (not started; wait for the owner's go-ahead)
+**Current feature:** 09 — Responsive and polish (not started; wait for the owner's go-ahead)
 
 | # | Feature | Status |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 05 | Projects section | Done |
 | 06 | Me section | Done |
 | 07 | Contact section | Done |
-| 08 | Education section | Not started |
+| 08 | Education section | Done |
 | 09 | Responsive and polish | Not started |
 | 10 | Gemini integration and deploy | Not started |
 
@@ -49,6 +49,7 @@
 | 2026-12-27 | Popup has a Highlights list, written from each repo's README; features a README calls sample or unfinished are left out |
 | 2026-12-27 | Projects preset text is a short intro; the numbered list appears after it types |
 | 2026-12-27 | Contact card: no handle |
+| 2026-12-27 | Education preset text is a short intro; the numbered list appears after it types |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -64,7 +65,6 @@
 - The browser tab icon is still the Next.js default (replaced in 09).
 - On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
-- Education is a title-only placeholder until 08.
 - The Contact card's grey social links on the grey card are about 4.4:1 contrast, just under the 4.5:1 rule (spec color kept; for 09).
 - Contract Risk Analyzer has no real screenshots; its images are drawings (replace them if screenshots become available).
 - Ghost AI's README says AI design and spec generation are still being verified end to end; the popup lists them as features.
@@ -93,3 +93,5 @@
 - **2026-12-27** — Owner approved feature 06 and kept the 1.95 line height; committed.
 - **2026-12-27** — Built feature 07 (no new libraries). Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768, 375, 360 and reduced motion, and with a temporary handle, placeholder and empty values. On narrow phones the email breaks before the @. Not committed.
 - **2026-12-27** — Owner approved feature 07 and kept the handle empty; committed.
+- **2026-12-27** — Built feature 08 (no new libraries). The carousel, popup frame and numbered list are now shared with Projects; the Education preset text is a short intro, so the list does not repeat it. Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768, 767, 375, 360 and reduced motion: popups, keyboard, focus return, arrows, mouse drag, and Projects again. The 07 checks had gone to another session's headless Edge on a fixed debugging port; repeated in Chrome, same results. Not committed.
+- **2026-12-27** — Owner approved feature 08; committed.

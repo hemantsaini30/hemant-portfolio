@@ -186,7 +186,7 @@ export const portfolio: Portfolio = {
     },
     education: {
       question: "Where did you study?",
-      text: "I'm doing a B.Tech in Mathematics & Computing at Delhi Technological University (2023–27), with a 7.90 CGPA.\n\nBefore that I scored 92.4% in CBSE Class XII (2022) and 86.6% in CBSE Class X (2020).",
+      text: "Here is where I've studied, most recent first:",
     },
     contact: {
       question: "How can I reach you?",
