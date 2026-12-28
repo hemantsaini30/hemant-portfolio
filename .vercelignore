@@ -1,5 +1,6 @@
 # the Vercel CLI does not follow .gitignore: never upload these
 assets
 context
+docs
 .env*
 *.tsbuildinfo
