@@ -17,14 +17,14 @@ export function WelcomeDialog({ open, onClose }: WelcomeDialogProps) {
       label={title}
       className="m-auto h-dvh max-h-none w-full max-w-none flex-col backdrop:bg-black/50 open:flex motion-safe:open:animate-dialog-in sm:h-fit sm:max-h-[calc(100dvh-2rem)] sm:w-[min(62.5rem,calc(100%-2rem))] sm:rounded-3xl"
     >
-      <div className="min-h-0 overflow-y-auto p-6 sm:p-12">
+      <div className="min-h-0 overflow-y-auto p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-12">
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-3xl font-bold text-foreground sm:text-4xl">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground text-white transition hover:bg-black"
+            className="relative hit-area flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground text-white transition hover:bg-black"
           >
             <X aria-hidden className="size-4" />
           </button>
@@ -55,7 +55,7 @@ export function WelcomeDialog({ open, onClose }: WelcomeDialogProps) {
           </button>
           <p className="text-sm text-muted">
             {footer}{" "}
-            <Link href={chatHref({ topic: "contact" })} onClick={onClose} className="text-link hover:underline">
+            <Link href={chatHref({ topic: "contact" })} onClick={onClose} className="relative hit-area inline-block text-link hover:underline">
               {contactLabel}
             </Link>
           </p>

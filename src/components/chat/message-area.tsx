@@ -26,7 +26,7 @@ export function MessageArea({ request, ready, exchangeKey }: MessageAreaProps) {
         role="region"
         aria-label="Conversation"
         // both gutters keep the column centred; 14px + the thin scrollbar gives 720px of content
-        className="mx-auto h-full max-w-3xl overflow-y-auto px-4 pt-[106px] pb-4 [scrollbar-gutter:stable_both-edges] [scrollbar-width:thin] sm:px-3.5"
+        className="mx-auto h-full max-w-3xl overflow-y-auto px-4 pt-[106px] pb-4 short:pt-16 [scrollbar-gutter:stable_both-edges] [scrollbar-width:thin] sm:px-3.5"
       >
         <div ref={contentRef}>
           {!ready && (
@@ -39,7 +39,7 @@ export function MessageArea({ request, ready, exchangeKey }: MessageAreaProps) {
         </div>
       </div>
       {/* content slides under the header */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-linear-to-b from-white from-40% to-white/0" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 short:h-16 bg-linear-to-b from-white from-40% to-white/0" />
     </div>
   );
 }

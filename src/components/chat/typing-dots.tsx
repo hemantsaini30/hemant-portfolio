@@ -1,7 +1,7 @@
-export function TypingDots() {
+export function TypingDots({ label = "Writing an answer" }: { label?: string }) {
   return (
     <div role="status" className="flex gap-1">
-      <span className="sr-only">Writing an answer</span>
+      <span className="sr-only">{label}</span>
       {[0, 150, 300].map((delay) => (
         <span
           key={delay}

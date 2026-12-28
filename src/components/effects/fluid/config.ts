@@ -1,6 +1,9 @@
 /** Smoke settings, meant to be tuned by eye. */
 export const SIM_RESOLUTION = 128; // velocity grid, shorter side
 export const DYE_RESOLUTION = 1024; // color grid, shorter side; higher = sharper edges
+// lighter grids for touch screens (tablets; phones get no smoke)
+export const TOUCH_SIM_RESOLUTION = 96;
+export const TOUCH_DYE_RESOLUTION = 512;
 export const VELOCITY_DISSIPATION = 2.0;
 export const DENSITY_DISSIPATION = 1.0; // higher = trails fade sooner
 export const CURL_STRENGTH = 3;

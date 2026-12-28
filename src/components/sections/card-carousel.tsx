@@ -55,7 +55,7 @@ export function CardCarousel<Item>({ items, getKey, renderCard, label, noun }: C
               aria-label={label}
               aria-disabled={disabled}
               onClick={() => !disabled && step(direction)}
-              className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-surface text-subtle transition hover:bg-border aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-surface"
+              className="relative hit-area flex size-10 cursor-pointer items-center justify-center rounded-full bg-surface text-subtle transition hover:bg-border aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-surface"
             >
               <Icon aria-hidden className="size-5" />
             </button>

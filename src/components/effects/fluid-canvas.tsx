@@ -8,6 +8,7 @@ import { startSmoke } from "./fluid/smoke";
 const OFF_QUERIES = [
   "(prefers-reduced-motion: reduce)",
   "(pointer: coarse) and (max-width: 639px)",
+  "(pointer: coarse) and (max-height: 500px)", // a phone held sideways
 ];
 
 export function FluidCanvas() {

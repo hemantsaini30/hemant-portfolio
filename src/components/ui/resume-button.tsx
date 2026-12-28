@@ -22,7 +22,7 @@ export function ResumeButton({ href, className }: ResumeButtonProps) {
         <FileText aria-hidden className="size-3.5" />
       </span>
       Resume
-      <ChevronRight aria-hidden className="size-4" />
+      <ChevronRight aria-hidden className="size-4 max-sm:hidden" />
       <span className="sr-only">(PDF, opens in a new tab)</span>
     </a>
   );

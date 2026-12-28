@@ -23,7 +23,7 @@ export function AskBox() {
     <form
       action="/chat"
       onSubmit={handleSubmit}
-      className="flex h-[62px] w-full max-w-lg items-center gap-3 rounded-full border border-border bg-white/30 pr-2 pl-6 backdrop-blur-lg transition focus-within:border-accent focus-within:ring-1 focus-within:ring-accent"
+      className="flex h-[62px] short:h-13 w-full max-w-lg items-center gap-3 rounded-full border border-border bg-white/30 pr-2 pl-6 backdrop-blur-lg transition focus-within:border-accent focus-within:ring-1 focus-within:ring-accent"
     >
       <input
         name="q"
@@ -40,7 +40,7 @@ export function AskBox() {
       <button
         type="submit"
         aria-label="Send question"
-        className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent/70 text-white transition hover:bg-accent motion-safe:active:scale-[0.97]"
+        className="relative hit-area flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent/70 text-white transition hover:bg-accent motion-safe:active:scale-[0.97]"
       >
         <ArrowRight aria-hidden className="size-5" />
       </button>

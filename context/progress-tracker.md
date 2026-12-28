@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Current feature:** 09 — Responsive and polish (not started; wait for the owner's go-ahead)
+**Current feature:** 10 — Gemini integration and deploy
 
 | # | Feature | Status |
 |---|---|---|
@@ -12,7 +12,7 @@
 | 06 | Me section | Done |
 | 07 | Contact section | Done |
 | 08 | Education section | Done |
-| 09 | Responsive and polish | Not started |
+| 09 | Responsive and polish | Done |
 | 10 | Gemini integration and deploy | Not started |
 
 ## Decisions
@@ -50,6 +50,7 @@
 | 2026-12-27 | Projects preset text is a short intro; the numbered list appears after it types |
 | 2026-12-27 | Contact card: no handle |
 | 2026-12-27 | Education preset text is a short intro; the numbered list appears after it types |
+| 2026-12-27 | No phone screenshots: small screens follow the proposals in `ui-context.md` and the specs |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -62,13 +63,12 @@
 - Entrance items are invisible until JavaScript hydrates (they stay visible when JavaScript is disabled).
 - The waving hand waves again on each return to `/` (the entrance itself does not replay).
 - `npm run dev` logs a `motion` warning when reduced motion is on; production does not.
-- The browser tab icon is still the Next.js default (replaced in 09).
-- On phones under ~720px tall the landing page scrolls a little.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
-- The Contact card's grey social links on the grey card are about 4.4:1 contrast, just under the 4.5:1 rule (spec color kept; for 09).
+- Not yet tried on a real phone: the on-screen keyboard (iOS Safari ignores `interactiveWidget`), safe-area insets and touch swiping.
+- Social previews point to localhost unless built on Vercel (`VERCEL_PROJECT_PRODUCTION_URL`); check in 10.
 - Contract Risk Analyzer has no real screenshots; its images are drawings (replace them if screenshots become available).
 - Ghost AI's README says AI design and spec generation are still being verified end to end; the popup lists them as features.
-- On screens ~340px tall (landscape phones) the chat answer area is very small (for 09).
+- On landscape phones the chat answer area is still small (about 230px at 375 tall, header space included).
 - No mobile screenshots and no hover or animation references; those designs are proposals.
 - Screenshots were taken at two zoom levels (see `ui-context.md`).
 - `public/images/memoji-wavy.png` and `logo.png` are processed copies; originals are in `assets/` (the earlier glasses memoji is now only in git history). The logo's inner tilak is transparent, so it needs a light background.
@@ -95,3 +95,5 @@
 - **2026-12-27** — Owner approved feature 07 and kept the handle empty; committed.
 - **2026-12-27** — Built feature 08 (no new libraries). The carousel, popup frame and numbered list are now shared with Projects; the Education preset text is a short intro, so the list does not repeat it. Lint and build passed; checked in headless Chrome (production and dev) at 1598×730, 768, 767, 375, 360 and reduced motion: popups, keyboard, focus return, arrows, mouse drag, and Projects again. The 07 checks had gone to another session's headless Edge on a fixed debugging port; repeated in Chrome, same results. Not committed.
 - **2026-12-27** — Owner approved feature 08; committed.
+- **2026-12-27** — Built feature 09 (no new libraries): short-screen layout, 44px tap areas, safe areas, darker text colours, smoke off on landscape phones and lighter on tablets, 404/error/loading pages, icon and social image, metadata. Lint and build passed; checked in headless Chrome at 360, 375, 667×375, 768, 1024, 1440, 1706 and 1920, keyboard only, reduced motion, shortened windows and a forced crash. Lighthouse 12 (production, mobile): performance 87–96 landing, 95 chat; accessibility, best practices and SEO 100. Not committed.
+- **2026-12-28** — Owner approved feature 09; committed.

@@ -38,7 +38,7 @@ export function ChatView() {
   return (
     <>
       <MessageArea request={request} ready={ready} exchangeKey={exchangeKey} />
-      <div className="flex shrink-0 flex-col gap-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6">
+      <div className="flex shrink-0 flex-col gap-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))] short:gap-1 short:pb-2">
         <QuickBar current={request.topic} onSelect={selectTopic} onAsk={ask} />
         <div className="px-4">
           <ChatInput loading={!ready} onAsk={ask} />

@@ -23,18 +23,18 @@ Chrome is at `C:/Program Files/Google/Chrome/Application/chrome.exe`. Write scre
 | background | `#ffffff` | page |
 | foreground | `#09090b` | titles (zinc-950) |
 | text | `#18181b` | body, headings, dark pills, "Start Chatting" (zinc-900) |
-| text-muted | `#71717b` | meta, social links (zinc-500) |
+| text-muted | `#6b6b74` | meta, social links (zinc-500 is `#71717b`; darkened for 4.5:1) |
 | text-subtle | `#6a7282` | "Hide quick questions" (gray-500) |
 | text-button | `#364153` | quick-button labels (gray-700) |
-| placeholder | `#737373` | input placeholder |
+| placeholder | `#6b6b6b` | input placeholder (sampled `#737373`; darkened for 4.5:1) |
 | surface | `#f4f4f5` | contact card, photo frame, tags (zinc-100) |
 | surface-popup | `#f5f5f7` | project popup panels |
 | surface-row | `#f7f8f9` | drawer question rows |
 | input-chat | `#ececf0` | chat input bar |
 | border | `#e4e4e7` | buttons, inputs (zinc-200) |
 | accent | `#0171e3` | send button: 70% opacity on landing, 50% on empty chat input, 100% on hover (estimated) |
-| bubble | `#007aff` | user question bubble |
-| link | `#2b7fff` | email and inline links |
+| bubble | `#0071eb` | user question bubble (sampled `#007aff`; darkened for 4.5:1) |
+| link | `#1567e0` | email and inline links (sampled `#2b7fff`; darkened for 4.5:1) |
 | icon-me | `#329696` | |
 | icon-projects | `#3e9858` | |
 | icon-skills | `#856ed9` | |
@@ -120,3 +120,6 @@ Lucide, stroke 2. Me `Laugh` · Projects `BriefcaseBusiness` · Skills `Layers` 
 | < 640 | title 40px, memoji 180px high, quick buttons 3 per row (landing) or horizontal scroll (chat), single column, popups full screen |
 | 640–1023 | title 56px, 5 buttons in one row, profile stacks |
 | ≥ 1024 | reference layout |
+| height ≤ 500 (`short:` variant) | landscape phones and keyboard-shortened windows: smaller header, logo, memoji, titles, tiles and inputs; drawer 90dvh |
+
+Small controls keep their visual size and get a 44px tap area with the `hit-area` utility. Safe-area insets need `viewportFit: "cover"` (set in the layout).

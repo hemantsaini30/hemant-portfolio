@@ -1,21 +1,37 @@
 @import "tailwindcss";
 
+/* landscape phones, and any window shortened by an on-screen keyboard */
+@custom-variant short (@media (max-height: 500px));
+
+/* a 44px tap area around a smaller control; the element must be positioned */
+@utility hit-area {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
+  }
+}
+
 @theme {
   --color-background: #ffffff;
   --color-foreground: #09090b;
   --color-body: #18181b;
-  --color-muted: #71717b;
+  --color-muted: #6b6b74;
   --color-subtle: #6a7282;
   --color-button-label: #364153;
-  --color-placeholder: #737373;
+  --color-placeholder: #6b6b6b;
   --color-surface: #f4f4f5;
   --color-surface-popup: #f5f5f7;
   --color-surface-row: #f7f8f9;
   --color-input-chat: #ececf0;
   --color-border: #e4e4e7;
   --color-accent: #0171e3;
-  --color-bubble: #007aff;
-  --color-link: #2b7fff;
+  --color-bubble: #0071eb;
+  --color-link: #1567e0;
   --color-icon-me: #329696;
   --color-icon-projects: #3e9858;
   --color-icon-skills: #856ed9;
@@ -104,6 +120,8 @@
   body {
     background: var(--color-background);
     color: var(--color-body);
+    /* clear of the notch in landscape */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 
   :focus-visible {

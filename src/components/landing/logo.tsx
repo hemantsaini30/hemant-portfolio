@@ -7,7 +7,7 @@ type LogoProps = {
 
 export function Logo({ src, name }: LogoProps) {
   return (
-    <div className="flex size-14 items-center justify-center rounded-2xl bg-white shadow-logo">
+    <div className="flex size-14 short:size-10 items-center justify-center rounded-2xl bg-white shadow-logo">
       <Image
         src={src}
         alt={`${name}'s logo`}
@@ -15,7 +15,7 @@ export function Logo({ src, name }: LogoProps) {
         height={415}
         sizes="40px"
         loading="eager"
-        className="h-auto w-10"
+        className="h-auto w-10 short:w-7"
       />
     </div>
   );

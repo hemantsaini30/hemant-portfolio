@@ -20,7 +20,7 @@ const STYLES = {
     nav: "w-full max-w-2xl",
     list: "flex flex-wrap justify-center gap-3",
     item: "w-[calc((100%-1.5rem)/3)] sm:w-auto sm:flex-1",
-    link: "h-[82px] w-full flex-col gap-1 bg-white/30 backdrop-blur-lg motion-safe:hover:-translate-y-0.5",
+    link: "h-[82px] short:h-14 w-full flex-col gap-1 bg-white/30 backdrop-blur-lg motion-safe:hover:-translate-y-0.5",
     icon: "size-[18px]",
   },
   compact: {

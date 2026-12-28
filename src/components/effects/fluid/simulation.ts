@@ -78,8 +78,9 @@ function build(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Simulatio
     aspect = width / height;
 
     if (fields) all(fields).forEach((target) => deleteTarget(gl, target));
-    const sim = gridSize(config.SIM_RESOLUTION, aspect);
-    const dye = gridSize(config.DYE_RESOLUTION, aspect);
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const sim = gridSize(touch ? config.TOUCH_SIM_RESOLUTION : config.SIM_RESOLUTION, aspect);
+    const dye = gridSize(touch ? config.TOUCH_DYE_RESOLUTION : config.DYE_RESOLUTION, aspect);
     fields = {
       velocity: createDoubleTarget(gl, ...sim),
       pressure: createDoubleTarget(gl, ...sim),

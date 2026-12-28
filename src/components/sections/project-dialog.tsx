@@ -52,7 +52,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10.5 items-center justify-between rounded-[10px] bg-surface-popup pr-4 pl-3 text-xs transition hover:bg-surface"
+                  className="flex h-11 items-center justify-between rounded-[10px] bg-surface-popup pr-4 pl-3 text-xs transition hover:bg-surface"
                 >
                   <span>
                     {link.label}
@@ -68,11 +68,12 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
 
       {images.length > 0 && (
         <div className="mt-10 flex flex-col gap-3">
-          {images.map((image) => (
+          {images.map((image, index) => (
             <Image
               key={image.src}
               {...image}
               alt={image.alt}
+              loading={index === 0 ? "eager" : "lazy"}
               sizes="(min-width: 768px) 688px, 100vw"
               className="h-auto w-full rounded-lg border border-border"
             />

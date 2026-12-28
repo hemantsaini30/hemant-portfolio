@@ -15,8 +15,11 @@ export default function HomePage() {
   const firstName = profile.name.split(" ")[0] ?? profile.name;
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center overflow-hidden px-4 pt-[max(25px,calc((100dvh-728px)/2))] pb-4">
-      <ResumeButton href={profile.resumeUrl} className="fixed top-[30px] left-4 z-20 sm:top-9 sm:left-6" />
+    <main className="relative flex min-h-dvh flex-col items-center overflow-hidden px-4 pt-[max(25px,calc((100dvh-728px)/2))] pb-[max(1rem,env(safe-area-inset-bottom))] short:pt-3 short:pb-2">
+      <ResumeButton
+        href={profile.resumeUrl}
+        className="fixed top-[max(30px,env(safe-area-inset-top))] left-[max(1rem,env(safe-area-inset-left))] z-20 short:top-3 sm:left-[max(1.5rem,env(safe-area-inset-left))] sm:top-9 short:sm:top-3"
+      />
 
       <div className="relative z-10 flex w-full flex-col items-center">
         <Entrance from="above">
@@ -25,7 +28,7 @@ export default function HomePage() {
         <Entrance from="above" delay={0.1}>
           <Greeting name={profile.name} title={profile.title} />
         </Entrance>
-        <Entrance from="above" delay={0.2} className="mt-8 sm:mt-12">
+        <Entrance from="above" delay={0.2} className="mt-8 sm:mt-12 short:mt-2">
           <Image
             src={profile.memoji}
             alt={`Memoji of ${profile.name}`}
@@ -34,10 +37,10 @@ export default function HomePage() {
             sizes="221px"
             preload
             // shrinks on short windows so the page does not need to scroll
-            className="h-[180px] w-auto sm:h-[clamp(160px,calc(100dvh-456px),264px)]"
+            className="h-[clamp(130px,calc(100dvh-500px),180px)] w-auto sm:h-[clamp(160px,calc(100dvh-456px),264px)] short:h-22"
           />
         </Entrance>
-        <Entrance from="below" delay={0.2} className="mt-9 flex w-full flex-col items-center gap-4">
+        <Entrance from="below" delay={0.2} className="mt-9 flex w-full flex-col items-center gap-4 short:mt-3 short:gap-2">
           <AskBox />
           <QuickButtons />
         </Entrance>

@@ -24,7 +24,7 @@ export function QuickBar({ current, onSelect, onAsk }: QuickBarProps) {
         type="button"
         onClick={() => setHidden(!hidden)}
         aria-expanded={!hidden}
-        className="flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs text-subtle transition hover:text-body"
+        className="relative hit-area flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs text-subtle transition hover:text-body"
       >
         <Chevron aria-hidden className="size-3.5" />
         {hidden ? "Show" : "Hide"} quick questions

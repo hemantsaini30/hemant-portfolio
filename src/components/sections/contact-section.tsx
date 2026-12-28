@@ -22,7 +22,7 @@ export function ContactSection() {
           {isPlaceholder(email) ? (
             email
           ) : (
-            <a href={`mailto:${email}`} className="text-link hover:underline">
+            <a href={`mailto:${email}`} className="py-2.5 text-link hover:underline">
               {/* on narrow phones the address breaks before the @, and the arrow stays with the domain */}
               {email.slice(0, at)}
               <wbr />
@@ -42,7 +42,7 @@ export function ContactSection() {
               {isPlaceholder(url) ? (
                 label
               ) : (
-                <a href={url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-body">
+                <a href={url} target="_blank" rel="noopener noreferrer" className="relative hit-area inline-block transition-colors hover:text-body">
                   {label}
                 </a>
               )}

@@ -49,7 +49,7 @@ export function QuestionsDrawer({ open, onClose, onAsk }: QuestionsDrawerProps) 
       open={open}
       onClose={onClose}
       label="Suggested questions"
-      className="m-0 mt-auto h-[80dvh] max-h-none w-full max-w-none flex-col rounded-t-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm open:flex motion-safe:open:animate-drawer-in sm:h-[60dvh]"
+      className="m-0 mt-auto h-[80dvh] max-h-none w-full max-w-none flex-col rounded-t-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm open:flex motion-safe:open:animate-drawer-in sm:h-[60dvh] short:h-[90dvh]"
     >
       <button
         type="button"
@@ -71,7 +71,7 @@ export function QuestionsDrawer({ open, onClose, onAsk }: QuestionsDrawerProps) 
         <span className="h-1.5 w-12 rounded-full bg-border" />
       </button>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-8">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-[max(2rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-md flex-col gap-10">
           {portfolio.suggested.map((group, groupIndex) => {
             const Icon = findTopic(group.topic)?.icon ?? Sparkles;

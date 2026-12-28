@@ -26,7 +26,7 @@ export function ChatInput({ loading, onAsk }: ChatInputProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto flex h-[58px] w-full max-w-[46rem] items-center gap-3 rounded-full bg-input-chat pr-2 pl-6 transition focus-within:ring-2 focus-within:ring-accent"
+      className="mx-auto flex h-[58px] short:h-12 w-full max-w-[46rem] items-center gap-3 rounded-full bg-input-chat pr-2 pl-6 transition focus-within:ring-2 focus-within:ring-accent"
     >
       <input
         type="text"
@@ -44,7 +44,7 @@ export function ChatInput({ loading, onAsk }: ChatInputProps) {
         disabled={loading}
         aria-label="Send question"
         className={cn(
-          "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition hover:bg-accent disabled:cursor-default disabled:bg-accent/50 motion-safe:active:scale-[0.97]",
+          "relative hit-area flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition hover:bg-accent disabled:cursor-default disabled:bg-accent/50 motion-safe:active:scale-[0.97]",
           trimmed ? "bg-accent/70" : "bg-accent/50",
         )}
       >
