@@ -59,7 +59,7 @@
 | 2026-12-28 | AI answers speak as Hemant, in the first person ("I", "my"), not as an assistant |
 | 2026-12-28 | Owner chose to publish the resume PDF as is, with its phone number and older portfolio link |
 | 2026-12-28 | Live at https://hemant-portfolio-two.vercel.app (Vercel project `hemant-portfolio`), deployed with the Vercel CLI |
-| 2026-12-28 | GitHub repo `hemantsaini30/hemant-portfolio`, private; not connected to Vercel, so pushes do not deploy |
+| 2026-12-28 | GitHub repo `hemantsaini30/hemant-portfolio`, private; connected to Vercel, so a push to `main` deploys to production |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -113,3 +113,4 @@
 - **2026-12-28** — Owner approved the chat and asked to deploy to Vercel; committed.
 - **2026-12-28** — Deployed to Vercel production from a clean copy of the commit. Home, chat, resume and images load publicly; `/api/chat` returns 503 until the key is added. Not yet tried on a phone.
 - **2026-12-28** — Added `GEMINI_API_KEY` to Vercel and redeployed; typed questions work live and answer in the first person. Wrote the README with two screenshots; created the GitHub repo and pushed.
+- **2026-12-28** — Connected the GitHub repo to the Vercel project.
