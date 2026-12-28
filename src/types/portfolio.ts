@@ -61,5 +61,5 @@ export type Portfolio = {
   contact: { email: string; handle?: string; socials: Link[] };
   answers: Record<TopicId, PresetAnswer>;
   suggested: SuggestedGroup[];
-  chat: { greeting: string; comingSoon: string; welcome: WelcomeCopy };
+  chat: { greeting: string; welcome: WelcomeCopy };
 };

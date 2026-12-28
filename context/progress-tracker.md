@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Current feature:** 10 — Gemini integration and deploy
+**Current feature:** 10 — Gemini integration and deploy (chat committed; deploy in progress)
 
 | # | Feature | Status |
 |---|---|---|
@@ -13,7 +13,7 @@
 | 07 | Contact section | Done |
 | 08 | Education section | Done |
 | 09 | Responsive and polish | Done |
-| 10 | Gemini integration and deploy | Not started |
+| 10 | Gemini integration and deploy | Chat done; not deployed |
 
 ## Decisions
 | Date | Decision |
@@ -51,12 +51,17 @@
 | 2026-12-27 | Contact card: no handle |
 | 2026-12-27 | Education preset text is a short intro; the numbered list appears after it types |
 | 2026-12-27 | No phone screenshots: small screens follow the proposals in `ui-context.md` and the specs |
+| 2026-12-28 | Model is `gemini-3.5-flash-lite` (owner's choice): `gemini-helium` took 10–60s to start and `gemini-3.8-flash` returned "high demand" errors |
+| 2026-12-28 | `@google/genai` 3.12.0 installed |
+| 2026-12-28 | The model calls `show_card` unreliably, so a question naming exactly one section gets its card from `lib/card-topic.ts`; the model decides otherwise |
+| 2026-12-28 | A card is shown above the text; one that arrives after the text started goes below it |
+| 2026-12-28 | Model answers only link to addresses in `portfolio.ts` |
+| 2026-12-28 | AI answers speak as Hemant, in the first person ("I", "my"), not as an assistant |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
 |---|---|---|---|
 | 3 | Resume PDF shows a phone number and an older portfolio link. Publish as is? | ask again before any push or deploy | 10 |
-| 8 | OK to install @google/genai (10)? | ask at that feature | 10 |
 
 ## Known issues
 - Replacing an image in `public/` under the same name can show the old one for 4 hours (Next image cache): use a new name, or delete `.next/dev/cache/images`.
@@ -73,6 +78,11 @@
 - Screenshots were taken at two zoom levels (see `ui-context.md`).
 - `public/images/memoji-wavy.png` and `logo.png` are processed copies; originals are in `assets/` (the earlier glasses memoji is now only in git history). The logo's inner tilak is transparent, so it needs a light background.
 - Ghost AI's live site runs Clerk in development mode (visible on its sign-in page).
+- The Gemini SDK's abort signal does not reliably reach `fetch` inside Next; `lib/abortable.ts` enforces the 20s limit (the upstream connection can stay open until the server drops it).
+- Flash-Lite answers are sometimes longer than asked, or have small wording slips.
+- The browser logs a console error for the 429 and 503 responses (limit reached, key missing); expected.
+- Screen readers meet the text twice in a model answer that contains a link.
+- The rate limit is per server instance and in memory (soft limit).
 
 ## Session log
 - **2026-12-26** — Setup only. Reviewed 16 files in `assets/`, scaffolded Next.js 16.5.3, lint and build passed, dev server returned HTTP 200, copied memoji, `git init` (no commits), wrote context files and 10 specs. No features built.
@@ -97,3 +107,6 @@
 - **2026-12-27** — Owner approved feature 08; committed.
 - **2026-12-27** — Built feature 09 (no new libraries): short-screen layout, 44px tap areas, safe areas, darker text colours, smoke off on landscape phones and lighter on tablets, 404/error/loading pages, icon and social image, metadata. Lint and build passed; checked in headless Chrome at 360, 375, 667×375, 768, 1024, 1440, 1706 and 1920, keyboard only, reduced motion, shortened windows and a forced crash. Lighthouse 12 (production, mobile): performance 87–96 landing, 95 chat; accessibility, best practices and SEO 100. Not committed.
 - **2026-12-28** — Owner approved feature 09; committed.
+- **2026-12-28** — Built feature 10 chat (`@google/genai` installed). Lint and build passed; checked against the real API and in headless Chrome (production and dev): content-only answers, refusals, cards, limit, missing key, 20s timeout against a fake server, leaving mid-answer, reduced motion, 375 wide; the key is in no built file or git history. Not committed. Deploy not started.
+- **2026-12-28** — Changed AI answers to the first person. Not tested or built, at the owner's request; the owner is testing by hand.
+- **2026-12-28** — Owner approved the chat and asked to deploy to Vercel; committed.

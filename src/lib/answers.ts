@@ -19,7 +19,8 @@ export function resolveRequest(topicParam: string | null, qParam: string | null)
     const preset = portfolio.answers[topic];
     return { topic, question: question || preset.question, answer: preset.text };
   }
-  if (question) return { question, answer: portfolio.chat.comingSoon };
+  // answered by the model, see use-chat
+  if (question) return { question, answer: "" };
   return { question: "", answer: portfolio.chat.greeting };
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 /**
  * With `follow`, keeps a growing answer in view while the visitor stays at the bottom.
@@ -9,7 +9,8 @@ export function useFollowScroll(resetKey: string, follow: boolean) {
   const contentRef = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
 
-  useEffect(() => {
+  // a layout effect stops following before the observer sees a card that just arrived
+  useLayoutEffect(() => {
     const box = scrollRef.current;
     const content = contentRef.current;
     // without the typing effect the answer arrives whole: leave it at its start

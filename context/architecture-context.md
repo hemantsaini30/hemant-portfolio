@@ -10,14 +10,10 @@
 | eslint + eslint-config-next | ^10 / 16.5.3 |
 | lucide-react | 1.96.0 |
 | motion | ^15.0.3 |
+| @google/genai | ^3.12.0 (server only) |
 | Node (local) | 22.23.5, npm 10.9.9 |
 
 Scripts: `npm run dev`, `npm run build`, `npm run lint`.
-
-### Planned libraries (not installed; confirm before installing)
-| Package | Latest on 2026-12-26 | For | Feature |
-|---|---|---|---|
-| @google/genai | 3.12.0 | Gemini | 10 |
 
 No carousel, modal, drawer, UI-kit or fluid-simulation libraries: use CSS scroll-snap, native `<dialog>`, and our own WebGL.
 
@@ -96,10 +92,12 @@ Optional fields that are empty are hidden, never filled with made-up text.
 2. `ChatView` reads the URL. `topic` → answer from `portfolio.answers` + the matching section. `q` → until feature 10, a fixed "free questions are coming soon" reply; after it, `POST /api/chat`.
 3. One question and answer on screen at a time, as in the reference. Nothing is stored.
 
-## Gemini plan (details: `feature-specs/10-gemini-integration-and-deploy.md`)
+## Gemini (spec: `feature-specs/10-gemini-integration-and-deploy.md`)
 ```
-ChatView → POST /api/chat {question}
-  route: validate length → rate limit → system instruction built from portfolio.ts
-  → @google/genai (server only, GEMINI_API_KEY) → stream text + optional showCard(topic)
-  ← text stream / {card} / friendly error
+use-chat → lib/chat-client → POST /api/chat {question}
+  route: validate → key → rate limit → lib/gemini (system prompt from portfolio.ts, 20s limit)
+  ← NDJSON lines: {card} {text} {done} {error}; HTTP 400 / 429 (Retry-After) / 502 / 503
 ```
+- Model `gemini-3.5-flash-lite` (`GEMINI_MODEL` overrides), `thinking_level: minimal`, `store: false`.
+- Key: `GEMINI_API_KEY`, or `GOOGLE_AI_API_KEY` (the name used in the owner's `.env.local`).
+- Only typed questions call the API. The last finished answer is kept, so replaying it costs no request.

@@ -5,17 +5,20 @@ import { QuestionBubble } from "@/components/chat/question-bubble";
 import { TypingDots } from "@/components/chat/typing-dots";
 import { useFollowScroll } from "@/components/chat/use-follow-scroll";
 import type { ChatRequest } from "@/lib/answers";
+import type { Reply } from "@/lib/chat-client";
 
 type MessageAreaProps = {
   request: ChatRequest;
+  reply: Reply;
   ready: boolean;
+  onRetry: () => void;
   /** Changes with every new question. */
   exchangeKey: string;
 };
 
-export function MessageArea({ request, ready, exchangeKey }: MessageAreaProps) {
+export function MessageArea({ request, reply, ready, onRetry, exchangeKey }: MessageAreaProps) {
   // a section card is read from its heading down, so only plain text answers are followed
-  const { scrollRef, contentRef, onScroll } = useFollowScroll(exchangeKey, request.topic === undefined);
+  const { scrollRef, contentRef, onScroll } = useFollowScroll(exchangeKey, !request.topic && !reply.card);
 
   return (
     <div className="relative min-h-0 flex-1">
@@ -35,7 +38,7 @@ export function MessageArea({ request, ready, exchangeKey }: MessageAreaProps) {
               <TypingDots />
             </div>
           )}
-          <div aria-live="polite">{ready && <Answer key={exchangeKey} request={request} />}</div>
+          <div aria-live="polite">{ready && <Answer key={exchangeKey} request={request} reply={reply} onRetry={onRetry} />}</div>
         </div>
       </div>
       {/* content slides under the header */}

@@ -203,7 +203,6 @@ export const portfolio: Portfolio = {
   ],
   chat: {
     greeting: "Hi! Ask me something, or tap a button below to see my projects, skills, education or contact details.",
-    comingSoon: "Free-form questions are coming soon. For now, tap one of the buttons below or pick a suggested question.",
     welcome: {
       title: "Welcome to my AI Portfolio",
       sections: [
@@ -219,6 +218,13 @@ export const portfolio: Portfolio = {
           lines: [
             { text: "Every visitor is looking for something different." },
             { text: "A chat takes you there", strong: "without digging through the parts you don't need." },
+          ],
+        },
+        {
+          heading: "Good to know",
+          lines: [
+            { text: "Typed questions are answered by Google's Gemini. On its free tier, Google may use them to improve its products." },
+            { text: "AI answers can be wrong, so", strong: "please don't type anything private." },
           ],
         },
       ],
