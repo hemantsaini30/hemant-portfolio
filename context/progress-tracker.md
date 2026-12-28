@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Current feature:** 10 — Gemini integration and deploy (chat committed; deploy in progress)
+**Current feature:** 10 — Gemini integration and deploy (deployed; `GEMINI_API_KEY` not yet set on Vercel)
 
 | # | Feature | Status |
 |---|---|---|
@@ -13,7 +13,7 @@
 | 07 | Contact section | Done |
 | 08 | Education section | Done |
 | 09 | Responsive and polish | Done |
-| 10 | Gemini integration and deploy | Chat done; not deployed |
+| 10 | Gemini integration and deploy | Deployed; typed questions need the key on Vercel |
 
 ## Decisions
 | Date | Decision |
@@ -57,11 +57,12 @@
 | 2026-12-28 | A card is shown above the text; one that arrives after the text started goes below it |
 | 2026-12-28 | Model answers only link to addresses in `portfolio.ts` |
 | 2026-12-28 | AI answers speak as Hemant, in the first person ("I", "my"), not as an assistant |
+| 2026-12-28 | Owner chose to publish the resume PDF as is, with its phone number and older portfolio link |
+| 2026-12-28 | Live at https://hemant-portfolio-two.vercel.app (Vercel project `hemant-portfolio`), deployed with the Vercel CLI; no GitHub repo yet |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
 |---|---|---|---|
-| 3 | Resume PDF shows a phone number and an older portfolio link. Publish as is? | ask again before any push or deploy | 10 |
 
 ## Known issues
 - Replacing an image in `public/` under the same name can show the old one for 4 hours (Next image cache): use a new name, or delete `.next/dev/cache/images`.
@@ -70,7 +71,6 @@
 - `npm run dev` logs a `motion` warning when reduced motion is on; production does not.
 - Chrome can warn that preloaded images were unused after many rapid reloads; clean loads are fine.
 - Not yet tried on a real phone: the on-screen keyboard (iOS Safari ignores `interactiveWidget`), safe-area insets and touch swiping.
-- Social previews point to localhost unless built on Vercel (`VERCEL_PROJECT_PRODUCTION_URL`); check in 10.
 - Contract Risk Analyzer has no real screenshots; its images are drawings (replace them if screenshots become available).
 - Ghost AI's README says AI design and spec generation are still being verified end to end; the popup lists them as features.
 - On landscape phones the chat answer area is still small (about 230px at 375 tall, header space included).
@@ -110,3 +110,4 @@
 - **2026-12-28** — Built feature 10 chat (`@google/genai` installed). Lint and build passed; checked against the real API and in headless Chrome (production and dev): content-only answers, refusals, cards, limit, missing key, 20s timeout against a fake server, leaving mid-answer, reduced motion, 375 wide; the key is in no built file or git history. Not committed. Deploy not started.
 - **2026-12-28** — Changed AI answers to the first person. Not tested or built, at the owner's request; the owner is testing by hand.
 - **2026-12-28** — Owner approved the chat and asked to deploy to Vercel; committed.
+- **2026-12-28** — Deployed to Vercel production from a clean copy of the commit. Home, chat, resume and images load publicly; `/api/chat` returns 503 until the key is added. Not yet tried on a phone.
