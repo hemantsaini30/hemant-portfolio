@@ -60,6 +60,9 @@
 | 2026-12-28 | Owner chose to publish the resume PDF as is, with its phone number and older portfolio link |
 | 2026-12-28 | Live at https://hemant-portfolio-two.vercel.app (Vercel project `hemant-portfolio`), deployed with the Vercel CLI |
 | 2026-12-28 | GitHub repo `hemantsaini30/hemant-portfolio`, private; connected to Vercel, so a push to `main` deploys to production |
+| 2026-12-29 | Site content follows the new resume. Ghost AI is not on it but stays, listed last; the other four keep the resume's order |
+| 2026-12-29 | Instora links to `jssinstitute659-blip/JSSCOACHING` and jsscoaching.vercel.app (replaces `Instora_base`); JobPilot has a live link |
+| 2026-12-29 | Vrikshit volunteering and bicycle reselling removed, as they are no longer on the resume |
 
 ## Open questions (ask one at a time)
 | # | Question | Default if unanswered | Needed by |
@@ -114,3 +117,4 @@
 - **2026-12-28** — Deployed to Vercel production from a clean copy of the commit. Home, chat, resume and images load publicly; `/api/chat` returns 503 until the key is added. Not yet tried on a phone.
 - **2026-12-28** — Added `GEMINI_API_KEY` to Vercel and redeployed; typed questions work live and answer in the first person. Wrote the README with two screenshots; created the GitHub repo and pushed.
 - **2026-12-28** — Connected the GitHub repo to the Vercel project.
+- **2026-12-29** — Replaced `public/resume.pdf` with the owner's new resume and synced `portfolio.ts` to it (skills, projects, achievements, bio, links). Lint and build passed; checked Me, Projects and Skills in headless Chrome (production). Owner asked to push.

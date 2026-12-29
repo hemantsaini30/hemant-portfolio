@@ -3,7 +3,7 @@
 import type { Portfolio } from "@/types/portfolio";
 
 // shown under the Me card, and read by the AI
-const BIO = "I'm Hemant, studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. Most of what I've built lately has AI in it: a system design workspace, a job-hunting assistant, a contract risk checker and a language app with a voice teacher.\n\nI've solved 500+ DSA problems on LeetCode and GeeksforGeeks, with a peak LeetCode rating of 1710, and I hold an NPTEL certificate in Cloud Computing.\n\nOutside code, I've worked as a tour guide and trip coordinator at YourTripMate, volunteered with the Vrikshit Foundation, refurbished and resold used bicycles as a small business, and won first place in a Business Blasters competition with Rs. 8,000 in seed funding.\n\nAsk me about any of it, or open Projects to see the work.";
+const BIO = "I'm Hemant, studying Mathematics & Computing (B.Tech, 2023–27) at Delhi Technological University. Most of what I've built lately has AI in it: a contract risk checker, a job-search agent, a language app with a real-time voice teacher and a system design workspace.\n\nI've solved 500+ DSA problems on LeetCode and GeeksforGeeks, with a peak LeetCode rating of 1710, and I've completed NPTEL Cloud Computing.\n\nOutside code, I've run group tours at YourTripMate, and won first place in a Business Blasters competition with Rs. 8,000 in seed funding.\n\nAsk me about any of it, or open Projects to see the work.";
 
 export const portfolio: Portfolio = {
   profile: {
@@ -23,25 +23,120 @@ export const portfolio: Portfolio = {
     { degree: "CBSE Class X", institute: "Govt. Co-Ed Sarvodaya Vidyalaya", years: "2020", score: "86.6%" },
   ],
   achievements: [
-    "Solved 500+ DSA problems across LeetCode and GeeksforGeeks; peak LeetCode rating 1710.",
-    "1st place in the Business Blasters Competition, with Rs. 8,000 seed funding.",
-    "NPTEL certification in Cloud Computing (12-week course, Jul–Oct 2025).",
+    "Solved 500+ DSA problems on LeetCode (peak rating 1710) and GeeksforGeeks.",
+    "1st place in the Business Blasters Competition, with Rs. 8,000 in seed funding.",
+    "Completed NPTEL Cloud Computing (12 weeks, 2025).",
   ],
-  activities: [
-    "Tour guide and trip coordinator at YourTripMate (2024): travel logistics, vendors and group tours.",
-    "Volunteered with the Vrikshit Foundation: wall painting, cleanliness campaigns and food distribution.",
-    "Refurbished and resold used bicycles as a small business.",
-  ],
+  activities: ["Ran group tours at YourTripMate (2024), handling vendors, logistics and customers on site."],
   skills: [
-    { category: "Languages", icon: "code", items: ["Java", "JavaScript", "TypeScript", "Python", "C"] },
-    { category: "Frontend & Mobile", icon: "layout", items: ["React.js", "Next.js", "Tailwind CSS", "HTML", "CSS", "React Native", "Expo"] },
-    { category: "Backend", icon: "cpu", items: ["Node.js", "Express.js", "REST APIs", "Socket.IO", "JWT", "Zod", "node-cron", "Jest"] },
-    { category: "Databases", icon: "database", items: ["MongoDB", "PostgreSQL (pgvector)", "SQL", "Prisma", "Supabase"] },
-    { category: "AI", icon: "ai", items: ["RAG", "Gemini API", "Groq API"] },
-    { category: "Tools & Services", icon: "tool", items: ["Git", "GitHub", "Docker", "Postman", "Vercel", "Railway", "Cloudflare R2", "Razorpay"] },
-    { category: "Core CS", icon: "book", items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "System Design"] },
+    { category: "AI / LLM", icon: "ai", items: ["RAG", "Embeddings", "Vector & Hybrid Search", "LLM Evaluation", "Structured Outputs", "Prompt Engineering", "Browser Agents (Stagehand, Browserbase)", "Voice Agents (Gemini Live)", "Gemini", "Groq"] },
+    { category: "Languages", icon: "code", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
+    { category: "Frontend & Mobile", icon: "layout", items: ["Next.js", "React", "React Native (Expo)", "Tailwind CSS"] },
+    { category: "Backend", icon: "cpu", items: ["Node.js", "Express.js", "REST APIs", "Socket.IO"] },
+    { category: "Databases", icon: "database", items: ["PostgreSQL", "pgvector", "Supabase", "Prisma", "MongoDB"] },
+    { category: "Tools", icon: "tool", items: ["Docker", "Git", "Vercel", "Claude Code"] },
+    { category: "Core CS", icon: "book", items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"] },
   ],
   projects: [
+    {
+      slug: "contract-risk-analyzer",
+      name: "Contract Risk Analyzer",
+      label: "RAG System",
+      summary: "Checks contract clauses against company policy and backs findings with verified quotes.",
+      description:
+        "RAG with an evaluation harness. Splits PDF, DOCX and TXT contracts into clauses, retrieves the top 5 of 49 company policies from pgvector, and has an LLM flag conflicts and suggest rewrites for human review.",
+      year: "2026",
+      highlights: [
+        "98% F1 (100% precision, 96% recall) on a 50-clause held-out set, run once without tuning",
+        "90–92% F1 on four development sets; 210 synthetic labelled clauses in total",
+        "Compared vector, keyword, hybrid (RRF) and reranked search, then shipped plain vector search",
+        "Every quote is checked against its source in code (94–97% citation accuracy)",
+        "Zod-validated model output with retries",
+      ],
+      tech: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Gemini Embeddings", "Groq (Llama 3.3 70B)", "Zod", "Docker"],
+      cover: "/images/projects/contract-risk-cover.jpg",
+      images: [
+        { src: "/images/projects/contract-risk-steps.jpg", width: 1376, height: 380, alt: "Diagram of the four steps: split into clauses, retrieve matching policies, flag conflicts, verify quotes" },
+      ],
+      links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/contract-risk-analyzer" }],
+    },
+    {
+      slug: "job-pilot",
+      name: "JobPilot",
+      label: "AI Job Assistant",
+      summary: "Finds jobs, scores them against your skills and researches each company.",
+      description:
+        "A job-search and company-research agent. It scores live job listings from 0 to 100 against your profile, and a browser agent researches the company and writes an interview dossier.",
+      year: "2026",
+      highlights: [
+        "Finds a company's official site, confirms it and reads up to four pages in 75 seconds",
+        "Lists only pages it actually opened as sources and drops unsupported tech-stack items",
+        "Falls back to the job posting when a site cannot be read",
+        "Shows matched skills, missing skills and a reason for each score",
+        "Treats scraped text as untrusted data to resist prompt injection",
+      ],
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Browserbase", "Stagehand", "Adzuna API", "PostHog", "Recharts"],
+      cover: "/images/projects/job-pilot-cover.jpg",
+      images: [
+        { src: "/images/projects/job-pilot-home.jpg", width: 1600, height: 1000, alt: "JobPilot home page" },
+        { src: "/images/projects/job-pilot-jobs.png", width: 1600, height: 1111, alt: "JobPilot job list with a match score for each role" },
+        { src: "/images/projects/job-pilot-details.png", width: 1600, height: 2186, alt: "JobPilot job details with AI match reasoning and company research" },
+      ],
+      links: [
+        { label: "Website", url: "https://job-pilot-woad-pi.vercel.app" },
+        { label: "GitHub", url: "https://github.com/hemantsaini30/job-pilot" },
+      ],
+    },
+    {
+      slug: "muolingo",
+      name: "Muolingo",
+      label: "Mobile App",
+      summary: "A language-learning app with a real-time AI voice teacher.",
+      description:
+        "Pick a language, open a lesson, hold the button and talk to an AI teacher, with live captions. Six languages and 42 beginner lessons.",
+      year: "2026",
+      highlights: [
+        "A Python voice agent joins a live call and teaches speech-to-speech with Gemini Live",
+        "Each lesson's goal, vocabulary and phrases become the teacher's instructions",
+        "Push to talk: you control turns and can interrupt the teacher mid-sentence",
+        "Live captions for both speakers",
+        "Spanish, French, Japanese, Korean, German and Chinese at beginner level",
+        "Sign-in with email codes, Google, Facebook or Apple through Clerk",
+        "Secret keys stay on the server; the app gets short-lived tokens",
+      ],
+      tech: ["Python", "Gemini Live", "Stream Vision Agents", "asyncio", "React Native (Expo)", "TypeScript", "NativeWind", "Clerk", "Zustand"],
+      cover: "/images/projects/muolingo-cover.jpg",
+      images: [
+        { src: "/images/projects/muolingo-screens.jpg", width: 1376, height: 960, alt: "Muolingo on a phone: welcome screen, AI teacher call and lesson list" },
+      ],
+      links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/duolingo_clone" }],
+    },
+    {
+      slug: "instora",
+      name: "Instora",
+      label: "Full-Stack Platform",
+      summary: "Coaching institute platform: attendance, fees, tests and a course marketplace.",
+      description:
+        "A coaching-institute platform, live for JSS Coaching Institute. One role-based web app covers institute operations, fees and a paid course marketplace, with real-time updates.",
+      year: "2026",
+      highlights: [
+        "Separate roles for admins, teachers, students and paid learners",
+        "Razorpay payments with signature checks and idempotency guards",
+        "AI-generated multiple-choice tests with server-timed exams and leaderboards",
+        "Paid lectures served through short-lived signed URLs",
+        "Core flows covered by 23 integration tests",
+      ],
+      tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Socket.IO", "Razorpay", "Cloudflare R2", "Cloudinary", "Groq", "Jest"],
+      cover: "/images/projects/instora-cover.jpg",
+      images: [
+        { src: "/images/projects/instora-home.jpg", width: 1425, height: 516, alt: "Instora public home page for a coaching institute" },
+        { src: "/images/projects/instora-enquiry.jpg", width: 1425, height: 560, alt: "Instora form for booking a free demo class" },
+      ],
+      links: [
+        { label: "Website", url: "https://jsscoaching.vercel.app" },
+        { label: "GitHub", url: "https://github.com/jssinstitute659-blip/JSSCOACHING" },
+      ],
+    },
     {
       slug: "ghost-ai",
       name: "Ghost AI",
@@ -69,100 +164,6 @@ export const portfolio: Portfolio = {
         { label: "GitHub", url: "https://github.com/hemantsaini30/GhostAi" },
       ],
     },
-    {
-      slug: "job-pilot",
-      name: "JobPilot",
-      label: "AI Job Assistant",
-      summary: "Finds jobs, scores them against your skills and researches each company.",
-      description:
-        "Fill in your profile once. JobPilot finds jobs, scores each one from 0 to 100 against your skills with a reason, and researches the company so you can prepare before you apply.",
-      year: "2026",
-      highlights: [
-        "Reads a PDF resume and fills in the profile for you to review",
-        "Generates a one-page resume PDF from the saved profile",
-        "Pulls jobs from the Adzuna API and shows matched and missing skills",
-        "Reads a company's website and prepares talking points and interview prep",
-        "Dashboard with stats, recent activity and charts",
-      ],
-      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Browserbase", "Stagehand", "Adzuna API", "PostHog", "Recharts"],
-      cover: "/images/projects/job-pilot-cover.jpg",
-      images: [
-        { src: "/images/projects/job-pilot-home.jpg", width: 1600, height: 1000, alt: "JobPilot home page" },
-        { src: "/images/projects/job-pilot-jobs.png", width: 1600, height: 1111, alt: "JobPilot job list with a match score for each role" },
-        { src: "/images/projects/job-pilot-details.png", width: 1600, height: 2186, alt: "JobPilot job details with AI match reasoning and company research" },
-      ],
-      links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/job-pilot" }],
-    },
-    {
-      slug: "contract-risk-analyzer",
-      name: "Contract Risk Analyzer",
-      label: "RAG System",
-      summary: "Checks contract clauses against company policy and backs findings with verified quotes.",
-      description:
-        "Splits PDF, DOCX and TXT contracts into clauses, retrieves the matching policies with pgvector and flags conflicts by severity with suggested rewrites. Every quote is checked against its source. On synthetic data it reached 98% F1 on a 50-clause held-out set.",
-      year: "2026",
-      highlights: [
-        "NDA and supplier contracts are checked only against their own policies",
-        "49 policy rules stored as vectors in PostgreSQL with pgvector",
-        "Severity comes from the company policy, not from the model",
-        "Reviewers accept, edit or reject each finding and export an HTML report",
-        "Evaluated on 210 labelled synthetic clauses; not yet measured on real contracts",
-      ],
-      tech: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Gemini Embeddings", "Groq", "Zod", "Docker"],
-      cover: "/images/projects/contract-risk-cover.jpg",
-      images: [
-        { src: "/images/projects/contract-risk-steps.jpg", width: 1376, height: 380, alt: "Diagram of the four steps: split into clauses, retrieve matching policies, flag conflicts, verify quotes" },
-      ],
-      links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/contract-risk-analyzer" }],
-    },
-    {
-      slug: "muolingo",
-      name: "Muolingo",
-      label: "Mobile App",
-      summary: "A Duolingo-inspired mobile app for learning languages, with a live AI voice teacher.",
-      description:
-        "Pick a language, open a lesson, hold the button and talk to an AI teacher, with live captions. Six languages and 42 beginner lessons.",
-      year: "2026",
-      highlights: [
-        "Real-time audio lessons powered by Gemini Live and Stream Vision Agents",
-        "Push to talk: the teacher listens only while you hold the button",
-        "Spanish, French, Japanese, Korean, German and Chinese at beginner level",
-        "Sign-in with email codes, Google, Facebook or Apple through Clerk",
-        "Secret keys stay on the server; the app gets short-lived tokens",
-      ],
-      tech: ["Expo", "React Native", "TypeScript", "NativeWind", "Clerk", "Stream", "Gemini Live", "Python", "Zustand"],
-      cover: "/images/projects/muolingo-cover.jpg",
-      images: [
-        { src: "/images/projects/muolingo-screens.jpg", width: 1376, height: 960, alt: "Muolingo on a phone: welcome screen, AI teacher call and lesson list" },
-      ],
-      links: [{ label: "GitHub", url: "https://github.com/hemantsaini30/duolingo_clone" }],
-    },
-    {
-      slug: "instora",
-      name: "Instora",
-      label: "Full-Stack Platform",
-      summary: "Coaching institute platform: attendance, fees, tests and a course marketplace.",
-      description:
-        "Replaces paper registers and fee receipts with one role-based web app for admins, teachers, students and paid learners, with Razorpay payments, protected video lectures on Cloudflare R2 and real-time updates.",
-      year: "2026",
-      highlights: [
-        "Separate roles for admins, teachers, students and paid learners",
-        "Attendance, monthly fee generation and verified Razorpay payments",
-        "AI-generated multiple-choice tests with server-timed exams and leaderboards",
-        "Course videos kept private and served through short-lived signed links",
-        "23 integration tests covering sign-in, access control and purchases",
-      ],
-      tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Socket.IO", "Razorpay", "Cloudflare R2", "Cloudinary", "Groq", "Jest"],
-      cover: "/images/projects/instora-cover.jpg",
-      images: [
-        { src: "/images/projects/instora-home.jpg", width: 1425, height: 516, alt: "Instora public home page for a coaching institute" },
-        { src: "/images/projects/instora-enquiry.jpg", width: 1425, height: 560, alt: "Instora form for booking a free demo class" },
-      ],
-      links: [
-        { label: "Website", url: "https://instora-base.vercel.app" },
-        { label: "GitHub", url: "https://github.com/hemantsaini30/Instora_base" },
-      ],
-    },
   ],
   contact: {
     email: "hemantsaini9818@gmail.com",
@@ -182,7 +183,7 @@ export const portfolio: Portfolio = {
     },
     skills: {
       question: "What are your skills?",
-      text: "I mostly work in JavaScript and TypeScript, with React and Next.js on the front end and Node.js with Express on the back end. For data I use MongoDB, PostgreSQL and Prisma, and for AI features RAG with the Gemini and Groq APIs.\n\nI also know Java, Python and C, and have solved 500+ DSA problems.",
+      text: "My focus is AI and LLM work: RAG, vector and hybrid search, LLM evaluation, browser agents and voice agents, with Gemini and Groq.\n\nI build full-stack in TypeScript and JavaScript with Next.js, React, Node.js and Express, and use PostgreSQL with pgvector, Supabase, Prisma and MongoDB for data. I also know Python, Java and SQL, and have solved 500+ DSA problems.",
     },
     education: {
       question: "Where did you study?",
